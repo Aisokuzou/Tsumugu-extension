@@ -8,11 +8,11 @@
 
 **[下載安裝檔](https://github.com/Aisokuzou/Tsumugu-extension/releases/latest/download/Tsumugu.zip)**　·　[安裝步驟](#安裝)　·　[所有版本](https://github.com/Aisokuzou/Tsumugu-extension/releases)
 
-![在影片裡點詞查詢](docs/lookup.png)
+![在影片裡點詞查詢](docs/zh-Hant/lookup.png)
 
-| 複習卡片 | 學習數據 |
+| 複習卡片 | 學習統計 |
 | --- | --- |
-| ![複習卡片](docs/review.png) | ![學習數據](docs/progress.png) |
+| ![複習卡片](docs/zh-Hant/review.png) | ![學習統計](docs/zh-Hant/progress.png) |
 
 ## 能做什麼
 

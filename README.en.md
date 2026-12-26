@@ -8,11 +8,11 @@ Click a word in the subtitles of a Japanese video to look it up, then turn it in
 
 **[Download](https://github.com/Aisokuzou/Tsumugu-extension/releases/latest/download/Tsumugu.zip)**　·　[How to install](#install)　·　[All versions](https://github.com/Aisokuzou/Tsumugu-extension/releases)
 
-![Looking up a word in a video](docs/lookup.png)
+![Looking up a word in a video](docs/en/lookup.png)
 
 | Reviewing a card | Study statistics |
 | --- | --- |
-| ![Reviewing a card](docs/review.png) | ![Study statistics](docs/progress.png) |
+| ![Reviewing a card](docs/en/review.png) | ![Study statistics](docs/en/progress.png) |
 
 ## What it does
 

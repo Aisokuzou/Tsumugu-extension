@@ -1,0 +1,130 @@
+{
+  "manifest_version": 3,
+  "name": "Tsumugu — 紡ぐ",
+  "short_name": "Tsumugu",
+  "version": "1.8.0",
+  "description": "看日语视频时，点一下字幕就能查词，还能制卡和复习。支持 YouTube、本地视频和日语网页。",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Tsumugu",
+    "default_popup": "pages/menu/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://youtu.be/*",
+    "https://ja.wiktionary.org/*",
+    "https://commons.wikimedia.org/*",
+    "https://upload.wikimedia.org/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtu.be/*"
+      ],
+      "js": [
+        "content/yt-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://youtu.be/*"
+      ],
+      "js": [
+        "data/dictionary.js",
+        "lib/fsrs.js",
+        "lib/core.js",
+        "lib/audio.js",
+        "lib/speech.js",
+        "lib/timeshift.js",
+        "lib/ui.js",
+        "content/overlay.js",
+        "lib/anki.js",
+        "content/reader.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "css": [
+        "content/yt.css",
+        "content/reader.css"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/overlay.css",
+        "lib/core.js",
+        "data/dictionary.js",
+        "icons/mark.png",
+        "icons/mark-light.png"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "options_page": "pages/settings/index.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+M",
+        "mac": "Alt+M"
+      },
+      "description": "打开 Tsumugu 菜单"
+    },
+    "toggle-subtitles": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "显示 / 隐藏字幕"
+    },
+    "create-card": {
+      "suggested_key": {
+        "default": "Alt+Q",
+        "mac": "Alt+Q"
+      },
+      "description": "为上次查询的单词制卡"
+    },
+    "web-reader": {
+      "suggested_key": {
+        "default": "Alt+W",
+        "mac": "Alt+W"
+      },
+      "description": "标注本页日语"
+    }
+  }
+}

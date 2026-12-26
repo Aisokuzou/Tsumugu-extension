@@ -1,0 +1,47 @@
+# Third-party notices
+
+Tsumugu includes, or can download at your request, the following work by others.
+
+## Included
+
+- **Kuromoji dictionary files** (`vendor/kuromoji/`): Apache License 2.0. Copyright 2014 Takuya Asano; copyright 2010-2014 Atilika Inc. and contributors. See `vendor/kuromoji/LICENSE-2.0.txt`.
+- **IPADIC** (mecab-ipadic-2.7.0-20070801): NAIST / ICOT licence. See `vendor/kuromoji/NOTICE.md`.
+- **FSRS-5**: scheduling formulas and default weights from Open Spaced Repetition (`ts-fsrs`), MIT License.
+- **Sample video and Japanese captions** (`data/samples/wp25-yuriko.webm`, `data/demo.js`): "WP25Yuriko", Wikimedia Foundation, speaker 門倉百合子, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WP25Yuriko.webm). Changes: re-encoded at 480p; Chinese translation added, shared under the same licence.
+
+## Downloaded only if you choose to
+
+- **Japanese vocabulary pronunciation audio**: [Tofugu](https://www.tofugu.com) and [WaniKani](https://www.wanikani.com), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), from [GitHub](https://github.com/tofugu/japanese-vocabulary-pronunciation-audio).
+- **Wiktionary dictionaries**: Wiktionary contributors, CC BY-SA 4.0, packaged by yomidevs.
+- **JMdict, JMnedict, KANJIDIC**: Electronic Dictionary Research and Development Group, CC BY-SA 4.0, packaged by yomidevs.
+- **Jitendex**: CC BY-SA 4.0, based on JMdict, with Tatoeba examples (CC BY 2.0).
+- **Kanjium pitch accents**: CC BY-SA 4.0.
+- **JPDB frequency list**: community data; its source page states no licence.
+- **Jiten frequency list**: from jiten.moe; no licence stated for the list.
+- **BCCWJ frequency list**: Copyright National Institute for Japanese Language and Linguistics; no licence stated on its page.
+
+Recordings found through Wiktionary come from Wikimedia Commons and Lingua Libre. Each file's page gives its author and licence.
+
+## FSRS-5 (`lib/fsrs.js`): MIT License text
+
+MIT License
+
+Copyright (c) 2026 Open Spaced Repetition
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

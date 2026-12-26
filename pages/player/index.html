@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tsumugu · 播放器</title>
+  <link rel="stylesheet" href="../../lib/theme.css">
+  <link rel="stylesheet" href="./player.css">
+</head>
+<body class="lf-player">
+  <div id="app"></div>
+  <input type="file" id="file-video" accept="video/*" hidden>
+  <input type="file" id="file-subs" accept=".srt,.vtt,.txt,text/plain" hidden>
+  <script src="../../data/dictionary.js"></script>
+  <script src="../../data/demo.js"></script>
+  <script src="../../lib/fsrs.js"></script>
+  <script src="../../lib/core.js"></script>
+  <script src="../../lib/audio.js"></script>
+  <script src="../../lib/ui.js"></script>
+  <script src="../../lib/fushi-compat.js"></script>
+  <script src="../../lib/dict-store.js"></script>
+  <script src="../../lib/anki.js"></script>
+  <script src="./player.js"></script>
+</body>
+</html>

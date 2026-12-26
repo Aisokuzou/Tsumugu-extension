@@ -1,0 +1,8 @@
+/* Hide the site's own caption painter while Tsumugu shows the same line
+   with clickable words.  Declarative content CSS is used because the page's
+   CSP can block a <style> element added at runtime. */
+html.lf-yt-hide-captions .ytp-caption-window-container,
+html.lf-yt-hide-captions .caption-window {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

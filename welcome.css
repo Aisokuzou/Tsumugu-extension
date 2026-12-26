@@ -1,0 +1,20 @@
+body.wf { min-height: 100vh; }
+.wf-main { position: relative; z-index: 1; width: min(680px, calc(100vw - 32px)); margin: 0 auto; padding: 48px 0 64px; display: grid; gap: 16px; }
+.wf-head { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+#brand-mark { flex: none; width: 56px; height: 56px; border-radius: 13px; }
+.wf-head h1 { margin: 0 0 4px; font-size: 24px; }
+.wf-head p { margin: 0; color: var(--lf-muted); font-size: 14px; }
+.wf-main .lf-card { margin: 0; padding: 20px 22px; }
+.wf-main h2 { margin: 0 0 6px; font-size: 16px; }
+.wf-note { margin: 0; color: var(--lf-muted); font-size: 13px; line-height: 1.65; }
+.wf-note a { color: var(--lf-link, #5f83ee); }
+.wf-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.wf-actions:last-child { margin-bottom: 0; }
+.wf-pick { display: grid; grid-template-columns: 18px 1fr auto; gap: 2px 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--lf-line); cursor: pointer; }
+.wf-pick:first-child { margin-top: 10px; border-top: 1px solid var(--lf-line); }
+.wf-pick input { width: 16px; height: 16px; margin: 0; accent-color: #3b5ccc; }
+.wf-pick b { font-size: 14px; font-weight: 600; }
+.wf-pick small { grid-column: 2 / -1; color: var(--lf-muted); font-size: 12px; line-height: 1.5; }
+.wf-pick span { color: var(--lf-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.wf-pick.is-done span { color: var(--lf-teal); }
+.wf-pick.is-bad span { color: var(--lf-pink); }

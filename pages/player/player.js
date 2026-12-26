@@ -41,14 +41,14 @@
   app.innerHTML =
     '<div class="pl">' +
     '<header class="pl__top">' +
-    '<a class="pl__brand" href="../dashboard/index.html" title="学习数据">' +
+    '<a class="pl__brand" href="../dashboard/index.html" title="' + LF.t('学习数据') + '">' +
     '<div class="pl__mark">' + LF.ui.brandMark(30) + '</div><div class="pl__wordmark">Tsumugu <small class="pl__jp">紡ぐ</small></div></a>' +
-    '<div class="pl__lesson"><b id="lesson-title">本地视频播放器</b><span id="lesson-sub">拖入本地视频与 SRT / VTT 字幕，或前往 YouTube 观看日语视频</span></div>' +
+    '<div class="pl__lesson"><b id="lesson-title">' + LF.t('本地视频播放器') + '</b><span id="lesson-sub">' + LF.t('拖入本地视频与 SRT / VTT 字幕，或前往 YouTube 观看日语视频') + '</span></div>' +
     '<div class="pl__top-actions">' +
-    (LF_DEMOS && LF_DEMOS.length ? '<select class="lf-select pl__demo" id="demo-select" title="切换示例课程"></select>' : '<select class="lf-select pl__demo" id="demo-select" hidden></select>') +
-    '<button class="lf-btn" id="btn-video">' + LF.ui.rawIcon('upload') + '<span>打开视频</span></button>' +
-    '<button class="lf-btn lf-btn--primary" id="btn-subs">' + LF.ui.rawIcon('cc') + '<span>加载字幕</span></button>' +
-    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="btn-settings" title="设置">' + LF.ui.rawIcon('settings') + '</button>' +
+    (LF_DEMOS && LF_DEMOS.length ? '<select class="lf-select pl__demo" id="demo-select" title="' + LF.t('切换示例课程') + '"></select>' : '<select class="lf-select pl__demo" id="demo-select" hidden></select>') +
+    '<button class="lf-btn" id="btn-video">' + LF.ui.rawIcon('upload') + '<span>' + LF.t('打开视频') + '</span></button>' +
+    '<button class="lf-btn lf-btn--primary" id="btn-subs">' + LF.ui.rawIcon('cc') + '<span>' + LF.t('加载字幕') + '</span></button>' +
+    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="btn-settings" title="' + LF.t('设置') + '">' + LF.ui.rawIcon('settings') + '</button>' +
     '</div></header>' +
 
     '<div class="pl__body">' +
@@ -58,74 +58,74 @@
     '<video id="video" playsinline></video>' +
     '<audio id="demo-audio" preload="auto"></audio>' +
     '<div class="pl__empty" id="empty"><div class="pl__empty-card">' +
-    '<div class="pl__empty-eyebrow">本地视频沉浸学习</div>' +
-    '<h2>拖入视频与字幕，开始沉浸学习</h2>' +
-    '<p>支持 MP4 / WebM 本地视频与 SRT / VTT 日语字幕（也支持粘贴字幕），提供分词查词、真人发音、逐句循环、画面截图与原声制卡。</p>' +
+    '<div class="pl__empty-eyebrow">' + LF.t('本地视频沉浸学习') + '</div>' +
+    '<h2>' + LF.t('拖入视频与字幕，开始沉浸学习') + '</h2>' +
+    '<p>' + LF.t('支持 MP4 / WebM 本地视频与 SRT / VTT 日语字幕（也支持粘贴字幕），提供分词查词、真人发音、逐句循环、画面截图与原声制卡。') + '</p>' +
     '<div class="pl__empty-actions">' +
     (LF_DEMOS && LF_DEMOS.length
-      ? '<button type="button" class="lf-btn lf-btn--primary" id="empty-play-sample">' + LF.ui.rawIcon('play') + '<span>体验示例课程</span></button>'
+      ? '<button type="button" class="lf-btn lf-btn--primary" id="empty-play-sample">' + LF.ui.rawIcon('play') + '<span>' + LF.t('体验示例课程') + '</span></button>'
       : '') +
-    '<button type="button" class="lf-btn' + (LF_DEMOS && LF_DEMOS.length ? '' : ' lf-btn--primary') + '" id="empty-pick-video">' + LF.ui.rawIcon('upload') + '<span>选择本地视频</span></button>' +
-    '<button type="button" class="lf-btn" id="empty-pick-subs">' + LF.ui.rawIcon('cc') + '<span>加载字幕文件</span></button>' +
+    '<button type="button" class="lf-btn' + (LF_DEMOS && LF_DEMOS.length ? '' : ' lf-btn--primary') + '" id="empty-pick-video">' + LF.ui.rawIcon('upload') + '<span>' + LF.t('选择本地视频') + '</span></button>' +
+    '<button type="button" class="lf-btn" id="empty-pick-subs">' + LF.ui.rawIcon('cc') + '<span>' + LF.t('加载字幕文件') + '</span></button>' +
     '</div>' +
     (LF_DEMOS && LF_DEMOS.length
       ? '<div class="pl__real-links" style="margin-bottom:10px">' +
-        '<div class="pl__real-title">示例课程</div>' +
+        '<div class="pl__real-title">' + LF.t('示例课程') + '</div>' +
         LF_DEMOS.map((d) =>
           '<a class="pl__real-item" href="?demo=' + encodeURIComponent(d.id) + '" data-launch-demo="' + LF.escapeHtml(d.id) + '">' +
           '<div><b>' + LF.escapeHtml(d.title) + '</b><span>' + LF.escapeHtml(d.desc || d.subtitle) + '</span></div>' +
-          '<span class="pl__real-go">开始学习 ▶</span></a>'
+          '<span class="pl__real-go">' + LF.t('开始学习 ▶') + '</span></a>'
         ).join('') +
         '</div>'
       : '') +
     '<div class="pl__real-links">' +
-    '<div class="pl__real-title">推荐日语视频</div>' +
+    '<div class="pl__real-title">' + LF.t('推荐日语视频') + '</div>' +
     (window.LF_REAL_VIDEOS || []).map((v) =>
       '<a class="pl__real-item" href="' + LF.escapeHtml(v.url) + '" target="_blank" rel="noopener noreferrer">' +
       '<div><b>' + LF.escapeHtml(v.title) + '</b><span>' + LF.escapeHtml(v.desc) + '</span></div>' +
-      '<span class="pl__real-go">前往观看 ↗</span></a>'
+      '<span class="pl__real-go">' + LF.t('前往观看 ↗') + '</span></a>'
     ).join('') +
     '</div></div></div>' +
-    '<div class="pl__drop">松开即可打开</div>' +
+    '<div class="pl__drop">' + LF.t('松开即可打开') + '</div>' +
     '<div class="pl__style-pop" id="style-pop" hidden></div>' +
     '<div class="lf-subtitle-layer" id="subs-layer">' +
     '<div class="lf-sub-badge" id="sub-badge"></div>' +
-    '<div class="lf-sub-box" id="sub-box"><div class="lf-sub-drag" id="sub-drag" title="拖动调整字幕位置（双击恢复默认位置）">⋮⋮</div><div class="lf-sub-line" id="sub-line"></div><div class="lf-sub-secondary" id="sub-secondary"></div></div>' +
+    '<div class="lf-sub-box" id="sub-box"><div class="lf-sub-drag" id="sub-drag" title="' + LF.t('拖动调整字幕位置（双击恢复默认位置）') + '">⋮⋮</div><div class="lf-sub-line" id="sub-line"></div><div class="lf-sub-secondary" id="sub-secondary"></div></div>' +
     '</div>' +
-    '<button class="pl__bigplay" id="bigplay" title="播放 / 暂停">' + LF.ui.rawIcon('play') + '</button>' +
-    '<div class="pl__hint"><span class="lf-key">空格</span> 播放 · <span class="lf-key">←</span><span class="lf-key">→</span> 切句 · <span class="lf-key">R</span> 重播 · <span class="lf-key">L</span> 循环 · <span class="lf-key">E</span> 编辑 · <span class="lf-key">B</span> 双语 · <span class="lf-key">H</span> 透视</div>' +
+    '<button class="pl__bigplay" id="bigplay" title="' + LF.t('播放 / 暂停') + '">' + LF.ui.rawIcon('play') + '</button>' +
+    '<div class="pl__hint"><span class="lf-key">' + LF.t('空格') + '</span> ' + LF.t('播放 ·') + ' <span class="lf-key">←</span><span class="lf-key">→</span> ' + LF.t('切句 ·') + ' <span class="lf-key">R</span> ' + LF.t('重播 ·') + ' <span class="lf-key">L</span> ' + LF.t('循环 ·') + ' <span class="lf-key">E</span> ' + LF.t('编辑 ·') + ' <span class="lf-key">B</span> ' + LF.t('双语 ·') + ' <span class="lf-key">H</span> ' + LF.t('透视') + '</div>' +
     '</div>' +
     '<div class="pl__controls">' +
-    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="c-prev" title="上一句">' + LF.ui.rawIcon('back') + '</button>' +
-    '<button class="lf-btn lf-btn--icon" id="c-play" title="播放 / 暂停">' + LF.ui.rawIcon('play') + '</button>' +
-    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="c-next" title="下一句">' + LF.ui.rawIcon('next') + '</button>' +
-    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="c-replay" title="重播这句">' + LF.ui.rawIcon('replay') + '</button>' +
-    '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="c-loop" title="循环这句">循环</button>' +
-    '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="c-edit" title="编辑字幕">编辑</button>' +
+    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="c-prev" title="' + LF.t('上一句') + '">' + LF.ui.rawIcon('back') + '</button>' +
+    '<button class="lf-btn lf-btn--icon" id="c-play" title="' + LF.t('播放 / 暂停') + '">' + LF.ui.rawIcon('play') + '</button>' +
+    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="c-next" title="' + LF.t('下一句') + '">' + LF.ui.rawIcon('next') + '</button>' +
+    '<button class="lf-btn lf-btn--icon lf-btn--ghost" id="c-replay" title="' + LF.t('重播这句') + '">' + LF.ui.rawIcon('replay') + '</button>' +
+    '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="c-loop" title="' + LF.t('循环这句') + '">' + LF.t('循环') + '</button>' +
+    '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="c-edit" title="' + LF.t('编辑字幕') + '">' + LF.t('编辑') + '</button>' +
     '<div class="pl__timeline" id="timeline"><div class="pl__track"><div class="pl__played" id="played"></div><div class="pl__cue-marks" id="cue-marks"></div></div></div>' +
     '<div class="pl__time" id="time">0:00 / 0:00</div>' +
     '<div class="pl__ctrl">' +
-    '<select class="lf-select pl__speed" id="speed" title="播放速度">' +
+    '<select class="lf-select pl__speed" id="speed" title="' + LF.t('播放速度') + '">' +
     [0.5, 0.75, 1, 1.25, 1.5, 2].map((r) => '<option value="' + r + '"' + (r === 1 ? ' selected' : '') + '>' + r + '×</option>').join('') +
     '</select>' +
-    '<select class="lf-select pl__mode" id="stop" title="自动暂停"></select>' +
-    '<button class="lf-btn lf-btn--sm is-on" id="c-cc" title="显示字幕">' + LF.ui.rawIcon('cc') + '</button>' +
-    '<button class="lf-btn lf-btn--sm is-on" id="c-secondary" title="显示翻译">译</button>' +
-    '<button class="lf-btn lf-btn--sm" id="c-style" title="字幕外观快捷设置">外观</button>' +
-    '<button class="lf-btn lf-btn--sm is-on" id="c-side" title="侧边栏">' + LF.ui.rawIcon('words') + '</button>' +
+    '<select class="lf-select pl__mode" id="stop" title="' + LF.t('自动暂停') + '"></select>' +
+    '<button class="lf-btn lf-btn--sm is-on" id="c-cc" title="' + LF.t('显示字幕') + '">' + LF.ui.rawIcon('cc') + '</button>' +
+    '<button class="lf-btn lf-btn--sm is-on" id="c-secondary" title="' + LF.t('显示翻译') + '">' + LF.t('译') + '</button>' +
+    '<button class="lf-btn lf-btn--sm" id="c-style" title="' + LF.t('字幕外观快捷设置') + '">' + LF.t('外观') + '</button>' +
+    '<button class="lf-btn lf-btn--sm is-on" id="c-side" title="' + LF.t('侧边栏') + '">' + LF.ui.rawIcon('words') + '</button>' +
     '</div></div>' +
     '</main>' +
 
     '<aside class="pl__side" id="side">' +
     '<div class="pl__tabs">' +
-    '<button class="pl__tab' + (S.sidebar === 'vocab' ? ' is-on' : '') + '" data-tab="vocab">本课词汇</button>' +
-    '<button class="pl__tab' + (S.sidebar === 'lines' ? ' is-on' : '') + '" data-tab="lines">字幕</button>' +
-    '<button class="pl__tab' + (S.sidebar === 'stats' ? ' is-on' : '') + '" data-tab="stats">理解度</button>' +
+    '<button class="pl__tab' + (S.sidebar === 'vocab' ? ' is-on' : '') + '" data-tab="vocab">' + LF.t('本课词汇') + '</button>' +
+    '<button class="pl__tab' + (S.sidebar === 'lines' ? ' is-on' : '') + '" data-tab="lines">' + LF.t('字幕') + '</button>' +
+    '<button class="pl__tab' + (S.sidebar === 'stats' ? ' is-on' : '') + '" data-tab="stats">' + LF.t('理解度') + '</button>' +
     '</div>' +
     '<div class="pl__side-body" id="side-body"></div>' +
     '<div class="pl__side-foot">' +
-    '<button class="lf-btn lf-btn--sm" id="btn-paste">粘贴字幕</button>' +
-    '<button class="lf-btn lf-btn--sm" id="btn-save-note">记录一句</button>' +
+    '<button class="lf-btn lf-btn--sm" id="btn-paste">' + LF.t('粘贴字幕') + '</button>' +
+    '<button class="lf-btn lf-btn--sm" id="btn-save-note">' + LF.t('记录一句') + '</button>' +
     '</div>' +
     '</aside>' +
     '</div></div>';
@@ -172,9 +172,9 @@
   el('c-side').classList.toggle('is-on', true);
 
   el('demo-select').innerHTML =
-    '<option value="home">播放器首页…</option>' +
-    LF_DEMOS.map((d) => '<option value="' + d.id + '">示例：' + LF.escapeHtml(d.title) + '</option>').join('') +
-    '<option value="file">打开本地视频…</option>';
+    '<option value="home">' + LF.t('播放器首页…') + '</option>' +
+    LF_DEMOS.map((d) => '<option value="' + d.id + '">' + LF.t('示例：') + LF.escapeHtml(d.title) + '</option>').join('') +
+    '<option value="file">' + LF.t('打开本地视频…') + '</option>';
   const choices = (list, now) => list.map(([id, name]) => '<option value="' + id + '"' + (id === now ? ' selected' : '') + '>' + name + '</option>').join('');
   el('stop').innerHTML = choices(LF.PRACTICE_STOPS, settings.practice.stop);
 
@@ -263,13 +263,13 @@
       const badge = el('sub-badge');
       if (rec) {
         badge.className = 'lf-sub-badge';
-        badge.textContent = '适合学习 · 1 个生词';
+        badge.textContent = LF.t('适合学习 · 1 个生词');
       } else if (st.uniqueUnknown > 0) {
         badge.className = 'lf-sub-badge lf-sub-badge--new';
-        badge.textContent = st.uniqueUnknown + ' 个生词';
+        badge.textContent = LF.t('{0} 个生词', st.uniqueUnknown);
       } else if (st.total > 0) {
         badge.className = 'lf-sub-badge';
-        badge.textContent = '这句全认识';
+        badge.textContent = LF.t('这句全认识');
       } else {
         badge.textContent = '';
       }
@@ -366,14 +366,14 @@
     const unknown = words.filter((w) => w.status === LF.STATUS.UNKNOWN || w.status === LF.STATUS.LEARNING);
     unknown.sort((a, b) => (a.freq ?? 99999) - (b.freq ?? 99999));
     const rating = LF.rating(stats.score);
-    if (!stats.lines.length) return '<div class="lf-empty" style="padding:48px 16px"><b>还没有打开视频</b>打开后，这里会列出这一课的生词。</div>';
+    if (!stats.lines.length) return '<div class="lf-empty" style="padding:48px 16px">' + LF.t('<b>还没有打开视频</b>打开后，这里会列出这一课的生词。') + '</div>';
     return (
       '<div class="pl__comp">' + LF.ui.ring(stats.score, rating.color) +
-      '<div class="pl__comp-meta"><b>' + rating.label + ' · ' + stats.score + '%</b><span>' + stats.totalTokens + ' 个词 · ' + stats.unknown + ' 个生词<br>' + stats.lines.length + ' 句台词 · ' + stats.recommended + ' 句适合学习</span></div></div>' +
-      '<div class="pl__section-title"><b>本课生词</b><span>' + unknown.length + ' 个</span></div>' +
+      '<div class="pl__comp-meta"><b>' + rating.label + ' · ' + stats.score + '%</b><span>' + LF.t('{0} 个词 · {1} 个生词<br>{2} 句台词 · {3} 句适合学习', stats.totalTokens, stats.unknown, stats.lines.length, stats.recommended) + '</span></div></div>' +
+      '<div class="pl__section-title"><b>' + LF.t('本课生词') + '</b><span>' + LF.t('{0} 个##词', unknown.length) + '</span></div>' +
       (unknown.length
         ? unknown.slice(0, 40).map(wordRow).join('')
-        : '<div class="lf-empty" style="padding:22px 8px">' + LF.ui.rawIcon('spark') + '<div style="margin-top:8px">这一课没有生词。换一个更难的示例，或者打开自己的视频。</div></div>')
+        : '<div class="lf-empty" style="padding:22px 8px">' + LF.ui.rawIcon('spark') + '<div style="margin-top:8px">' + LF.t('这一课没有生词。换一个更难的示例，或者打开自己的视频。') + '</div></div>')
     );
   }
 
@@ -384,18 +384,18 @@
       '<span class="pl__word-dot" data-s="' + (t.status || 'UNKNOWN') + '"></span>' +
       '<div class="pl__word-main"><div class="pl__word-w">' + LF.escapeHtml(t.surface) +
       (t.reading && t.reading !== t.surface ? ' <span style="font-size:10px;color:var(--lf-dim);font-weight:400">' + LF.escapeHtml(t.reading) + '</span>' : '') +
-      '</div><div class="pl__word-m">' + LF.escapeHtml(t.meaning || '点开添加释义') + '</div></div>' +
+      '</div><div class="pl__word-m">' + LF.escapeHtml(t.meaning || LF.t('点开添加释义')) + '</div></div>' +
       (hasCard
-        ? '<button class="pl__word-plus" title="已在复习中" style="color:var(--lf-teal);border-color:rgba(98,187,140,.45)">✓</button>'
-        : '<button class="pl__word-plus" data-add="' + LF.escapeHtml(t.key) + '" title="创建卡片">' + LF.ui.rawIcon('plus') + '</button>') +
+        ? '<button class="pl__word-plus" title="' + LF.t('已在复习中') + '" style="color:var(--lf-teal);border-color:rgba(98,187,140,.45)">✓</button>'
+        : '<button class="pl__word-plus" data-add="' + LF.escapeHtml(t.key) + '" title="' + LF.t('创建卡片') + '">' + LF.ui.rawIcon('plus') + '</button>') +
       '</div>'
     );
   }
 
   function linesMarkup() {
     return (
-      '<div class="pl__section-title"><b>字幕</b><span>' + S.cues.length + ' 句 · ' + LF.formatTime(S.duration) + '</span></div>' +
-      '<div class="pl__offset"><span>字幕同步</span>' +
+      '<div class="pl__section-title"><b>' + LF.t('字幕') + '</b><span>' + LF.t('{0} 句 · {1}', S.cues.length, LF.formatTime(S.duration)) + '</span></div>' +
+      '<div class="pl__offset"><span>' + LF.t('字幕同步') + '</span>' +
       '<button class="lf-btn lf-btn--sm" data-offset="-0.2">−0.2s</button>' +
       '<button class="lf-btn lf-btn--sm" data-offset="-0.1">−0.1</button>' +
       '<button class="lf-btn lf-btn--sm" data-offset="0.1">+0.1</button>' +
@@ -408,7 +408,7 @@
             '<span class="pl__cue-time">' + LF.formatTime(c.start) + '</span>' +
             '<div style="flex:1;min-width:0"><div class="pl__cue-text">' + LF.escapeHtml(c.text) + '</div>' +
             (c.translation ? '<div class="pl__cue-trans">' + LF.escapeHtml(c.translation) + '</div>' : '') +
-            '</div>' + (LF.isRecommended(c.tokens, c.text) ? '<span class="pl__cue-pick">适合学习</span>' : '') +
+            '</div>' + (LF.isRecommended(c.tokens, c.text) ? '<span class="pl__cue-pick">' + LF.t('适合学习') + '</span>' : '') +
             '</div>'
         )
         .join('') +
@@ -419,27 +419,27 @@
   function statsMarkup(stats) {
     const rating = LF.rating(stats.score);
     const bars = [
-      { label: '已掌握', n: stats.known, color: 'var(--lf-teal)' },
-      { label: '学习中', n: stats.learning, color: 'var(--lf-orange)' },
-      { label: '忽略', n: stats.ignored, color: 'var(--lf-dim)' },
-      { label: '未知', n: stats.unknown, color: 'var(--lf-pink)' }
+      { label: LF.t('已掌握'), n: stats.known, color: 'var(--lf-teal)' },
+      { label: LF.t('学习中'), n: stats.learning, color: 'var(--lf-orange)' },
+      { label: LF.t('忽略'), n: stats.ignored, color: 'var(--lf-dim)' },
+      { label: LF.t('未知'), n: stats.unknown, color: 'var(--lf-pink)' }
     ];
     return (
-      '<div class="pl__section-title"><b>理解度</b><span>' + rating.label + ' · ' + stats.score + '%</span></div>' +
+      '<div class="pl__section-title"><b>' + LF.t('理解度') + '</b><span>' + rating.label + ' · ' + stats.score + '%</span></div>' +
       '<div class="pl__comp">' + LF.ui.ring(stats.score, rating.color) +
-      '<div class="pl__comp-meta"><b>' + stats.known + ' / ' + stats.uniqueTotal + ' 词</b><span>台词里认识的词占 ' + stats.coverage + '%。<br>全认识 ' + stats.pcts.onlyKnown + '% · 1 个生词 ' + stats.pcts.oneT + '% · 2+ 生词 ' + stats.pcts.multiple + '%</span></div></div>' +
+      '<div class="pl__comp-meta"><b>' + LF.t('{0} / {1} 词', stats.known, stats.uniqueTotal) + '</b><span>' + LF.t('台词里认识的词占 {0}%。<br>全认识 {1}% · 1 个生词 {2}% · 2+ 生词 {3}%', stats.coverage, stats.pcts.onlyKnown, stats.pcts.oneT, stats.pcts.multiple) + '</span></div></div>' +
       '<div class="pl__bars">' +
       bars.map((b) => '<div class="pl__bar-row"><span>' + b.label + '</span><div class="pl__bar"><i style="width:' + (stats.uniqueTotal ? Math.round((b.n / stats.uniqueTotal) * 100) : 0) + '%;background:' + b.color + '"></i></div><b>' + b.n + '</b></div>').join('') +
       '</div>' +
-      '<div class="pl__section-title"><b>句子</b></div>' +
+      '<div class="pl__section-title"><b>' + LF.t('句子') + '</b></div>' +
       '<div class="pl__bars">' +
-      '<div class="pl__bar-row"><span>1 个生词</span><div class="pl__bar"><i style="width:' + (stats.lines.length ? Math.round((stats.oneT / stats.lines.length) * 100) : 0) + '%;background:var(--lf-orange)"></i></div><b>' + stats.oneT + '</b></div>' +
-      '<div class="pl__bar-row"><span>全认识</span><div class="pl__bar"><i style="width:' + (stats.lines.length ? Math.round((stats.knownLines / stats.lines.length) * 100) : 0) + '%;background:var(--lf-teal)"></i></div><b>' + stats.knownLines + '</b></div>' +
-      '<div class="pl__bar-row"><span>2+ 生词</span><div class="pl__bar"><i style="width:' + (stats.lines.length ? Math.round(((stats.multiUnknownLines ?? 0) / stats.lines.length) * 100) : 0) + '%;background:var(--lf-pink)"></i></div><b>' + (stats.multiUnknownLines ?? 0) + '</b></div>' +
+      '<div class="pl__bar-row"><span>' + LF.t('1 个生词') + '</span><div class="pl__bar"><i style="width:' + (stats.lines.length ? Math.round((stats.oneT / stats.lines.length) * 100) : 0) + '%;background:var(--lf-orange)"></i></div><b>' + stats.oneT + '</b></div>' +
+      '<div class="pl__bar-row"><span>' + LF.t('全认识') + '</span><div class="pl__bar"><i style="width:' + (stats.lines.length ? Math.round((stats.knownLines / stats.lines.length) * 100) : 0) + '%;background:var(--lf-teal)"></i></div><b>' + stats.knownLines + '</b></div>' +
+      '<div class="pl__bar-row"><span>' + LF.t('2+ 生词') + '</span><div class="pl__bar"><i style="width:' + (stats.lines.length ? Math.round(((stats.multiUnknownLines ?? 0) / stats.lines.length) * 100) : 0) + '%;background:var(--lf-pink)"></i></div><b>' + (stats.multiUnknownLines ?? 0) + '</b></div>' +
       '</div>' +
-      '<div class="pl__section-title"><b>建议</b></div>' +
+      '<div class="pl__section-title"><b>' + LF.t('建议') + '</b></div>' +
       '<div style="color:var(--lf-muted);font-size:12px;line-height:1.75">' +
-      (stats.recommended ? '这一课有 <b style="color:var(--lf-orange)">' + stats.recommended + '</b> 句适合学习：只有 1 个生词，其他词你都认识。' : '先把生词点开、加进复习，或者换更简单的视频。') +
+      (stats.recommended ? LF.t('这一课有 {0}{1}</b> 句适合学习：只有 1 个生词，其他词你都认识。', '<b style="color:var(--lf-orange)">', stats.recommended) : LF.t('先把生词点开、加进复习，或者换更简单的视频。')) +
       '</div>'
     );
   }
@@ -478,7 +478,7 @@
           sentence: cue ? cue.text : '', translation: cue ? cue.translation : '',
           lang: S.lang, source: S.lessonTitle
         });
-        LF.toast(r.existing ? '已经在复习队列里了' : '已创建卡片：' + t.surface);
+        LF.toast(r.existing ? LF.t('已经在复习队列里了') : LF.t('已创建卡片：{0}', t.surface));
         refreshStatuses();
       });
     });
@@ -495,7 +495,7 @@
         await LF.setSetting('subtitleOffset', S.subOffset);
         updateSubtitle(true);
         renderSide();
-        LF.toast('字幕同步 ' + (S.subOffset > 0 ? '+' : '') + S.subOffset.toFixed(1) + ' 秒');
+        LF.toast(LF.t('字幕同步 {0}{1} 秒', S.subOffset > 0 ? '+' : '', S.subOffset.toFixed(1)));
       });
     });
   }
@@ -642,16 +642,16 @@
 
   function editCurrentCue() {
     const cue = currentCue();
-    if (!cue) { LF.toast('先播放到一句字幕', 'warn'); return; }
+    if (!cue) { LF.toast(LF.t('先播放到一句字幕'), 'warn'); return; }
     const wasPlaying = S.playing;
     if (wasPlaying) pause();
     const back = document.createElement('div');
     back.className = 'lf-modal-back';
     back.innerHTML =
-      '<div class="lf-modal"><h3>编辑这句字幕</h3><p>修改只影响当前这次播放；原文与时间轴不会被覆盖。</p>' +
+      '<div class="lf-modal"><h3>' + LF.t('编辑这句字幕') + '</h3><p>' + LF.t('修改只影响当前这次播放；原文与时间轴不会被覆盖。') + '</p>' +
       '<textarea class="lf-textarea" data-text rows="3">' + LF.escapeHtml(cue.text) + '</textarea>' +
-      '<input class="lf-input" data-translation style="margin-top:9px" placeholder="翻译（可留空）" value="' + LF.escapeHtml(cue.translation || '') + '">' +
-      '<div class="lf-row" style="justify-content:flex-end;margin-top:14px"><button class="lf-btn" data-cancel>取消</button><button class="lf-btn lf-btn--primary" data-ok>保存这句</button></div></div>';
+      '<input class="lf-input" data-translation style="margin-top:9px" placeholder="' + LF.t('翻译（可留空）') + '" value="' + LF.escapeHtml(cue.translation || '') + '">' +
+      '<div class="lf-row" style="justify-content:flex-end;margin-top:14px"><button class="lf-btn" data-cancel>' + LF.t('取消') + '</button><button class="lf-btn lf-btn--primary" data-ok>' + LF.t('保存这句') + '</button></div></div>';
     document.body.appendChild(back);
     const ta = back.querySelector('[data-text]');
     ta.focus();
@@ -674,7 +674,7 @@
               }
             });
           }
-          LF.toast('这一句已更新');
+          LF.toast(LF.t('这一句已更新'));
         }
       }
       back.remove();
@@ -1099,7 +1099,7 @@
   el('c-loop').addEventListener('click', () => {
     S.loopLine = !S.loopLine;
     el('c-loop').classList.toggle('is-on', S.loopLine);
-    LF.toast(S.loopLine ? '循环当前这句' : '已关闭逐句循环');
+    LF.toast(S.loopLine ? LF.t('循环当前这句') : LF.t('已关闭逐句循环'));
   });
   el('c-edit').addEventListener('click', editCurrentCue);
   el('speed').addEventListener('change', (e) => {
@@ -1129,19 +1129,19 @@
   function renderStylePop() {
     const look = LF.data.settings.look.player;
     stylePop.innerHTML =
-      '<div class="pl__style-head"><b>播放器字幕外观</b><button class="lf-lookup__x" data-sp-close>×</button></div>' +
+      '<div class="pl__style-head"><b>' + LF.t('播放器字幕外观') + '</b><button class="lf-lookup__x" data-sp-close>×</button></div>' +
       LF.LOOK_SLIDERS.map(([key, name, min, max, step]) =>
         '<label class="pl__style-row"><span>' + name + ' <b data-sp-val="' + key + '">' + LF.lookText(key, look[key]) + '</b></span>' +
         '<input type="range" data-sp-range="' + key + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + look[key] + '"></label>').join('') +
-      '<label class="pl__style-row"><span>字幕什么时候显示</span><select class="lf-select" id="text">' + choices(LF.PRACTICE_TEXT, LF.data.settings.practice.text) + '</select></label>' +
+      '<label class="pl__style-row"><span>' + LF.t('字幕什么时候显示') + '</span><select class="lf-select" id="text">' + choices(LF.PRACTICE_TEXT, LF.data.settings.practice.text) + '</select></label>' +
       '<div class="pl__style-colors">' +
-      '<label><span>日文颜色</span><input type="color" data-sp-color="color" value="' + LF.escapeHtml(look.color) + '"></label>' +
-      '<label><span>译文颜色</span><input type="color" data-sp-color="translationColor" value="' + LF.escapeHtml(look.translationColor) + '"></label>' +
+      '<label><span>' + LF.t('日文颜色') + '</span><input type="color" data-sp-color="color" value="' + LF.escapeHtml(look.color) + '"></label>' +
+      '<label><span>' + LF.t('译文颜色') + '</span><input type="color" data-sp-color="translationColor" value="' + LF.escapeHtml(look.translationColor) + '"></label>' +
       '</div>' +
       '<div class="lf-row" style="justify-content:space-between;margin-top:8px;gap:6px">' +
-      '<button class="lf-btn lf-btn--sm" data-sp-reset-pos>恢复位置</button>' +
-      '<button class="lf-btn lf-btn--sm" data-sp-reset>恢复默认</button>' +
-      '<button class="lf-btn lf-btn--sm lf-btn--ghost" data-sp-more>更多设置 →</button></div>';
+      '<button class="lf-btn lf-btn--sm" data-sp-reset-pos>' + LF.t('恢复位置') + '</button>' +
+      '<button class="lf-btn lf-btn--sm" data-sp-reset>' + LF.t('恢复默认') + '</button>' +
+      '<button class="lf-btn lf-btn--sm lf-btn--ghost" data-sp-more>' + LF.t('更多设置 →') + '</button></div>';
     const commit = (key, val) => {
       LF.data.settings.look.player[key] = val;
       applySubtitleAppearance(LF.data.settings);
@@ -1169,14 +1169,14 @@
       await LF.save('settings');
       applySubtitleAppearance(LF.data.settings);
       renderStylePop();
-      LF.toast('已恢复默认字幕位置');
+      LF.toast(LF.t('已恢复默认字幕位置'));
     });
     stylePop.querySelector('[data-sp-reset]').addEventListener('click', async () => {
       LF.resetLook(LF.data.settings.look.player);
       await LF.save('settings');
       applySubtitleAppearance(LF.data.settings);
       renderStylePop();
-      LF.toast('已恢复默认字幕外观');
+      LF.toast(LF.t('已恢复默认字幕外观'));
     });
     stylePop.querySelector('[data-sp-more]').addEventListener('click', () => openPage('pages/settings/index.html#subtitles-player'));
   }
@@ -1247,7 +1247,7 @@
     const subFile = files.find((f) => f !== vidFile && isSubFile(f));
     if (vidFile) openVideo(vidFile, !!subFile);
     if (subFile) loadSubtitleFile(subFile);
-    if (!vidFile && !subFile) LF.toast('不支持的文件格式，请拖入视频（MP4/WebM/MKV）或字幕（SRT/VTT）', 'warn');
+    if (!vidFile && !subFile) LF.toast(LF.t('不支持的文件格式，请拖入视频（MP4/WebM/MKV）或字幕（SRT/VTT）'), 'warn');
   });
 
   document.addEventListener('keydown', (e) => {
@@ -1259,7 +1259,7 @@
     else if (e.key === 'l' || e.key === 'L') {
       S.loopLine = !S.loopLine;
       el('c-loop').classList.toggle('is-on', S.loopLine);
-      LF.toast(S.loopLine ? '循环当前这句' : '已关闭逐句循环');
+      LF.toast(S.loopLine ? LF.t('循环当前这句') : LF.t('已关闭逐句循环'));
     }
     else if (e.key === 'e' || e.key === 'E') editCurrentCue();
     else if (e.key === 'b' || e.key === 'B') {
@@ -1267,12 +1267,12 @@
       el('c-secondary').classList.toggle('is-on', S.showSecondary);
       el('sub-line').dataset.cue = '';
       applyCue(true);
-      LF.toast(S.showSecondary ? '已显示双语副字幕' : '已隐藏双语副字幕');
+      LF.toast(S.showSecondary ? LF.t('已显示双语副字幕') : LF.t('已隐藏双语副字幕'));
     }
     else if (e.key === 'h' || e.key === 'H') {
       S.manualReveal = !S.manualReveal;
       coverLine();
-      LF.toast(S.manualReveal ? '先显示字幕，继续播放后恢复' : '已恢复原来的显示方式');
+      LF.toast(S.manualReveal ? LF.t('先显示字幕，继续播放后恢复') : LF.t('已恢复原来的显示方式'));
     }
     else if (e.key === 'c' || e.key === 'C') {
       const lookup = subtitleLookup.current;
@@ -1290,7 +1290,7 @@
             sentence: cue ? cue.text : '', translation: cue ? cue.translation : '',
             lang: S.lang, source: S.lessonTitle, anki: media
           });
-          LF.toast('已创建卡片：' + tok.surface);
+          LF.toast(LF.t('已创建卡片：{0}', tok.surface));
           refreshStatuses();
         })();
       } else if (S.cueIndex >= 0) {
@@ -1314,8 +1314,8 @@
     S.playing = false;
     stage.classList.remove('is-video');
     stage.classList.add('is-empty');
-    el('lesson-title').textContent = '本地视频播放器';
-    el('lesson-sub').textContent = '拖入本地视频与 SRT / VTT 字幕，或前往 YouTube 观看日语视频';
+    el('lesson-title').textContent = LF.t('本地视频播放器');
+    el('lesson-sub').textContent = LF.t('拖入本地视频与 SRT / VTT 字幕，或前往 YouTube 观看日语视频');
     el('sub-box').style.visibility = 'hidden';
     el('demo-select').value = 'home';
     setPlayingUI();
@@ -1369,7 +1369,7 @@
       video.onended = () => {
         if (S.demoId === demo.id) { S.playing = false; setPlayingUI(); }
       };
-      video.onerror = () => LF.toast('示例视频加载失败，请检查扩展文件完整性', 'warn');
+      video.onerror = () => LF.toast(LF.t('示例视频加载失败，请检查扩展文件完整性'), 'warn');
       setPlayingUI();
       updateSubtitle(true);
       LF.saveLesson({ id: 'demo:' + demo.id, title: demo.title, url: 'demo:' + demo.id, lang: S.lang, lines: cues });
@@ -1440,7 +1440,7 @@
     video.src = url;
     video.load();
     el('lesson-title').textContent = file.name.replace(/\.[^.]+$/, '');
-    el('lesson-sub').textContent = '本地视频';
+    el('lesson-sub').textContent = LF.t('本地视频');
     S.lessonTitle = file.name;
     el('demo-select').value = 'file';
     video.onloadedmetadata = () => {
@@ -1451,16 +1451,16 @@
       updateProgress();
       if (!S.cues.length && !hasDroppedSubs) {
         el('sub-line').innerHTML = '';
-        LF.toast('视频已打开。现在加载 SRT / VTT 字幕。');
+        LF.toast(LF.t('视频已打开。现在加载 SRT / VTT 字幕。'));
         el('file-subs').click();
       } else {
         updateSubtitle(true);
       }
     };
     video.onended = () => { S.playing = false; setPlayingUI(); };
-    video.onerror = () => LF.toast('这个视频格式没法直接播放，试试 MP4 / WebM。', 'warn');
+    video.onerror = () => LF.toast(LF.t('这个视频格式没法直接播放，试试 MP4 / WebM。'), 'warn');
     setPlayingUI();
-    LF.toast('已打开：' + file.name);
+    LF.toast(LF.t('已打开：{0}', file.name));
   }
 
   function loadSubtitleFile(file) {
@@ -1468,15 +1468,15 @@
     reader.onload = () => {
       const cues = LF.parseSubs(String(reader.result || ''));
       if (!cues.length) {
-        LF.toast('没有解析到字幕。请确认是 SRT 或 VTT 文件。', 'warn');
+        LF.toast(LF.t('没有解析到字幕。请确认是 SRT 或 VTT 文件。'), 'warn');
         return;
       }
       const prepared = LF.prepareCues(cues, S.lang);
       const title = file.name.replace(/\.(srt|vtt|txt)$/i, '');
-      setCues(prepared, { title: title, sub: S.kind === 'video' ? '本地视频 · 已加载字幕' : '字幕文件' });
+      setCues(prepared, { title: title, sub: S.kind === 'video' ? LF.t('本地视频 · 已加载字幕') : LF.t('字幕文件') });
       S.initialized = true;
       updateSubtitle(true);
-      LF.toast('已加载 ' + prepared.length + ' 句字幕');
+      LF.toast(LF.t('已加载 {0} 句字幕', prepared.length));
       LF.saveLesson({ title: title, url: 'file:' + file.name, lang: S.lang, lines: cues });
     };
     reader.readAsText(file, 'utf-8');
@@ -1486,9 +1486,9 @@
     const back = document.createElement('div');
     back.className = 'lf-modal-back';
     back.innerHTML =
-      '<div class="lf-modal"><h3>粘贴字幕</h3><p>支持 SRT 或 WebVTT。把字幕全文贴进来即可，时间轴会保留。</p>' +
+      '<div class="lf-modal"><h3>' + LF.t('粘贴字幕') + '</h3><p>' + LF.t('支持 SRT 或 WebVTT。把字幕全文贴进来即可，时间轴会保留。') + '</p>' +
       '<textarea class="lf-textarea" data-ta rows="9" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;今日はちょっと疲れたな。"></textarea>' +
-      '<div class="lf-row" style="justify-content:flex-end;margin-top:14px"><button class="lf-btn" data-cancel>取消</button><button class="lf-btn lf-btn--primary" data-ok>加载字幕</button></div></div>';
+      '<div class="lf-row" style="justify-content:flex-end;margin-top:14px"><button class="lf-btn" data-cancel>' + LF.t('取消') + '</button><button class="lf-btn lf-btn--primary" data-ok>' + LF.t('加载字幕') + '</button></div></div>';
     document.body.appendChild(back);
     const ta = back.querySelector('[data-ta]');
     ta.focus();
@@ -1496,13 +1496,13 @@
     back.addEventListener('click', (e) => { if (e.target === back) back.remove(); });
     back.querySelector('[data-ok]').addEventListener('click', () => {
       const cues = LF.parseSubs(ta.value);
-      if (!cues.length) { LF.toast('没有解析到字幕', 'warn'); return; }
+      if (!cues.length) { LF.toast(LF.t('没有解析到字幕'), 'warn'); return; }
       const prepared = LF.prepareCues(cues, S.lang);
-      setCues(prepared, { title: '粘贴的字幕', sub: '手动粘贴' });
+      setCues(prepared, { title: LF.t('粘贴的字幕'), sub: LF.t('手动粘贴') });
       S.initialized = true;
       updateSubtitle(true);
       back.remove();
-      LF.toast('已加载 ' + prepared.length + ' 句字幕');
+      LF.toast(LF.t('已加载 {0} 句字幕', prepared.length));
     });
   });
 
@@ -1511,8 +1511,8 @@
     if (!cue) return;
     const text = cue.text + (cue.translation ? '  //  ' + cue.translation : '');
     navigator.clipboard && navigator.clipboard.writeText(text).then(
-      () => LF.toast('这一句已复制到剪贴板'),
-      () => LF.toast('复制失败，请手动选择字幕文字')
+      () => LF.toast(LF.t('这一句已复制到剪贴板')),
+      () => LF.toast(LF.t('复制失败，请手动选择字幕文字'))
     );
   });
 
@@ -1532,14 +1532,14 @@
     const box = document.createElement('div');
     box.className = 'pl__welcome';
     box.innerHTML =
-      '<div class="pl__welcome-card"><h2>欢迎来到 Tsumugu 紡ぐ</h2>' +
-      '<p>专注日语视频沉浸式学习。推荐直接打开 YouTube 日语视频，或把本地视频与字幕拖入播放器。</p>' +
+      '<div class="pl__welcome-card"><h2>' + LF.t('欢迎来到 Tsumugu 紡ぐ') + '</h2>' +
+      '<p>' + LF.t('专注日语视频沉浸式学习。推荐直接打开 YouTube 日语视频，或把本地视频与字幕拖入播放器。') + '</p>' +
       '<div class="pl__steps">' +
-      '<div class="pl__step"><b>1</b><div>在 YouTube 播放任意带字幕的日语视频，会自动显示可以点词查询的日语字幕。</div></div>' +
-      '<div class="pl__step"><b>2</b><div>点击字幕中的任意词，查阅词典释义、词频、标准音调与真人发音，一键标记状态或制卡。</div></div>' +
-      '<div class="pl__step"><b>3</b><div>在「单词本」连接 Anki 同步学习进度，或在「设置 → 词典与查词」管理词典与发音资源。</div></div>' +
-      '</div><div class="lf-row" style="justify-content:flex-end;gap:8px"><button class="lf-btn" data-later>先留在播放器</button>' +
-      '<a class="lf-btn lf-btn--primary" href="https://www.youtube.com/watch?v=YyBOEGdzFAU" target="_blank" rel="noopener noreferrer" data-go>前往 YouTube 观看 ↗</a></div></div>';
+      '<div class="pl__step"><b>1</b><div>' + LF.t('在 YouTube 播放任意带字幕的日语视频，会自动显示可以点词查询的日语字幕。') + '</div></div>' +
+      '<div class="pl__step"><b>2</b><div>' + LF.t('点击字幕中的任意词，查阅词典释义、词频、标准音调与真人发音，一键标记状态或制卡。') + '</div></div>' +
+      '<div class="pl__step"><b>3</b><div>' + LF.t('在「单词本」连接 Anki 同步学习进度，或在「设置 → 词典与查词」管理词典与发音资源。') + '</div></div>' +
+      '</div><div class="lf-row" style="justify-content:flex-end;gap:8px"><button class="lf-btn" data-later>' + LF.t('先留在播放器') + '</button>' +
+      '<a class="lf-btn lf-btn--primary" href="https://www.youtube.com/watch?v=YyBOEGdzFAU" target="_blank" rel="noopener noreferrer" data-go>' + LF.t('前往 YouTube 观看 ↗') + '</a></div></div>';
     stage.appendChild(box);
     box.querySelector('[data-go]').addEventListener('click', () => { box.remove(); });
     box.querySelector('[data-later]').addEventListener('click', () => box.remove());
@@ -1568,6 +1568,9 @@
       refreshStatuses();
     }
   });
+
+  /* A video file the learner opened would be lost if the page reloaded in another language. */
+  Object.defineProperty(LF, 'keepPage', { get: () => !!S.videoObjectUrl });
 
   /* -------------------------------------------------------------------- boot */
   el('empty-play-sample')?.addEventListener('click', () => {
@@ -1599,7 +1602,7 @@
     if (token) {
       const cue = S.cues.find((c) => c.tokens.indexOf(token) >= 0);
       subtitleLookup.open(token, el('sub-line'), cue, true);
-      document.title = 'Tsumugu · 查词：' + wantLookup;
+      document.title = LF.t('Tsumugu · 查词：{0}', wantLookup);
     }
   }
   requestAnimationFrame(frame);

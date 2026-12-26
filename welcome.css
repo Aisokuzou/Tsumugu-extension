@@ -18,3 +18,4 @@ body.wf { min-height: 100vh; }
 .wf-pick span { color: var(--lf-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .wf-pick.is-done span { color: var(--lf-teal); }
 .wf-pick.is-bad span { color: var(--lf-pink); }
+.wf-lang { flex: none; width: auto; margin-left: auto; align-self: flex-start; }

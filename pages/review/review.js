@@ -17,11 +17,11 @@
 
   const page = LF.ui.page({
     active: 'review',
-    title: '复习',
-    subtitle: '快忘的时候再出现一次，记得越牢，间隔越长。',
+    title: LF.t('复习'),
+    subtitle: LF.t('快忘的时候再出现一次，记得越牢，间隔越长。'),
     actions: [
-      { label: '复习设置', icon: 'settings', onClick: () => openTab('settings') },
-      { label: '打开播放器', icon: 'play', variant: 'primary', onClick: () => openTab('player') }
+      { label: LF.t('复习设置'), icon: 'settings', onClick: () => openTab('settings') },
+      { label: LF.t('打开播放器'), icon: 'play', variant: 'primary', onClick: () => openTab('player') }
     ]
   });
 
@@ -102,7 +102,7 @@
         morae: morae,
         position: bp.position,
         pattern: LF.patternFromPosition(bp.position, morae.length),
-        source: '内置音调'
+        source: LF.t('内置音调')
       });
     }
     return '';
@@ -115,14 +115,14 @@
     const level = LF.freqLevel(freq);
     if (level) parts.push('<span>' + level.name + ' #' + freq + '</span>');
     if (card.pos) parts.push('<span>' + LF.escapeHtml(card.pos) + '</span>');
-    parts.push('<span>复习 ' + (card.reps || 0) + ' 次</span>');
+    parts.push('<span>' + LF.t('复习 {0} 次', card.reps || 0) + '</span>');
     if (st && st.stability > 0) {
       const r = LF.fsrs.retrievability(card);
-      parts.push('<span>稳定度 ' + st.stability.toFixed(1) + 'd</span>');
-      parts.push('<span>难度 ' + st.difficulty.toFixed(1) + '</span>');
-      if (r != null) parts.push('<span>回忆率 ' + Math.round(r * 100) + '%</span>');
+      parts.push('<span>' + LF.t('稳定度') + ' ' + st.stability.toFixed(1) + 'd</span>');
+      parts.push('<span>' + LF.t('难度') + ' ' + st.difficulty.toFixed(1) + '</span>');
+      if (r != null) parts.push('<span>' + LF.t('回忆率') + ' ' + Math.round(r * 100) + '%</span>');
     } else {
-      parts.push('<span>新卡</span>');
+      parts.push('<span>' + LF.t('新卡') + '</span>');
     }
     return parts.join('');
   }
@@ -131,18 +131,18 @@
     const back = document.createElement('div');
     back.className = 'lf-modal-back';
     back.innerHTML =
-      '<div class="lf-modal" style="width:min(480px,92vw)"><h3>编辑卡片</h3>' +
+      '<div class="lf-modal" style="width:min(480px,92vw)"><h3>' + LF.t('编辑卡片') + '</h3>' +
       '<div class="lf-stack" style="gap:9px;margin-top:10px">' +
-      '<input class="lf-input" data-f="word" placeholder="单词" value="' + LF.escapeHtml(card.word || '') + '">' +
-      '<input class="lf-input" data-f="reading" placeholder="读音（假名）" value="' + LF.escapeHtml(card.reading || '') + '">' +
-      '<textarea class="lf-textarea" data-f="meaning" rows="2" placeholder="释义">' + LF.escapeHtml(card.meaning || '') + '</textarea>' +
-      '<textarea class="lf-textarea" data-f="sentence" rows="2" placeholder="例句">' + LF.escapeHtml(card.sentence || '') + '</textarea>' +
-      '<input class="lf-input" data-f="translation" placeholder="例句翻译" value="' + LF.escapeHtml(card.translation || '') + '">' +
-      '<textarea class="lf-textarea" data-f="note" rows="2" placeholder="个人笔记（语法提示、助记等）">' + LF.escapeHtml(card.note || '') + '</textarea>' +
+      '<input class="lf-input" data-f="word" placeholder="' + LF.t('单词') + '" value="' + LF.escapeHtml(card.word || '') + '">' +
+      '<input class="lf-input" data-f="reading" placeholder="' + LF.t('读音（假名）') + '" value="' + LF.escapeHtml(card.reading || '') + '">' +
+      '<textarea class="lf-textarea" data-f="meaning" rows="2" placeholder="' + LF.t('释义') + '">' + LF.escapeHtml(card.meaning || '') + '</textarea>' +
+      '<textarea class="lf-textarea" data-f="sentence" rows="2" placeholder="' + LF.t('例句') + '">' + LF.escapeHtml(card.sentence || '') + '</textarea>' +
+      '<input class="lf-input" data-f="translation" placeholder="' + LF.t('例句翻译') + '" value="' + LF.escapeHtml(card.translation || '') + '">' +
+      '<textarea class="lf-textarea" data-f="note" rows="2" placeholder="' + LF.t('个人笔记（语法提示、助记等）') + '">' + LF.escapeHtml(card.note || '') + '</textarea>' +
       '</div>' +
       '<div class="lf-row" style="justify-content:flex-end;gap:8px;margin-top:14px">' +
-      '<button class="lf-btn" data-no>取消</button>' +
-      '<button class="lf-btn lf-btn--primary" data-ok>保存修改</button></div></div>';
+      '<button class="lf-btn" data-no>' + LF.t('取消') + '</button>' +
+      '<button class="lf-btn lf-btn--primary" data-ok>' + LF.t('保存修改') + '</button></div></div>';
     document.body.appendChild(back);
     back.querySelector('[data-no]').addEventListener('click', () => back.remove());
     back.addEventListener('click', (e) => { if (e.target === back) back.remove(); });
@@ -155,7 +155,7 @@
       card.note = back.querySelector('[data-f="note"]').value.trim();
       await LF.save('cards');
       back.remove();
-      LF.toast('卡片已更新');
+      LF.toast(LF.t('卡片已更新'));
       render();
     });
   }
@@ -175,7 +175,7 @@
       imgBox.textContent = '';
       const img = document.createElement('img');
       img.className = 'lf-flash__img';
-      img.alt = '视频截图';
+      img.alt = LF.t('视频截图');
       img.src = media.imageData;
       imgBox.appendChild(img);
       imgBox.hidden = false;
@@ -188,9 +188,9 @@
         stopAudio();
         try {
           activeAudio = new Audio(media.audioData);
-          activeAudio.play().catch(() => LF.toast('例句原声播放失败', 'warn'));
+          activeAudio.play().catch(() => LF.toast(LF.t('例句原声播放失败'), 'warn'));
         } catch (e) {
-          LF.toast('例句原声播放失败', 'warn');
+          LF.toast(LF.t('例句原声播放失败'), 'warn');
         }
       };
     }
@@ -224,7 +224,7 @@
             const scopeAttr = sec.dictId ? ' data-dict-id="' + LF.escapeHtml(sec.dictId) + '"' : '';
             return (
               '<details class="lf-flash__dict-sec"' + (shouldFold ? '' : ' open') + '>' +
-              '<summary class="lf-flash__dict-head"><span>' + LF.escapeHtml(sec.dictTitle || '词典释义') + '</span></summary>' +
+              '<summary class="lf-flash__dict-head"><span>' + LF.escapeHtml(sec.dictTitle || LF.t('词典释义')) + '</span></summary>' +
               '<div class="lf-flash__dict-body lf-dict-scope lf-gloss-rich"' + scopeAttr + '>' + bodyHtml + '</div>' +
               '</details>'
             );
@@ -236,7 +236,7 @@
 
     const raw = String(card.meaning || '').trim();
     if (!raw) {
-      return '<div class="lf-flash__meaning lf-flash__meaning--empty">还没有释义（点上方「编辑」补充）</div>';
+      return '<div class="lf-flash__meaning lf-flash__meaning--empty">' + LF.t('还没有释义（点上方「编辑」补充）') + '</div>';
     }
     /* Parse legacy multi-dict plain-text format: 【词典名】释义 */
     const lines = raw.split(/\n+/).map((l) => l.trim()).filter(Boolean);
@@ -247,7 +247,7 @@
         const m = /^【([^】]+)】\s*(.*)$/.exec(line);
         if (m) grouped.push({ title: m[1], lines: m[2] ? [m[2]] : [] });
         else if (grouped.length) grouped[grouped.length - 1].lines.push(line);
-        else grouped.push({ title: '释义', lines: [line] });
+        else grouped.push({ title: LF.t('释义'), lines: [line] });
       });
       return (
         '<div class="lf-flash__defs">' +
@@ -275,10 +275,10 @@
     if (!LF.data.cards.length) {
       view.innerHTML =
         '<div class="lf-card" style="padding:46px 24px">' +
-        LF.ui.empty('还没有卡片', '在字幕里点开一个词，按「创建卡片」，之后会在快忘记时提醒你复习。也可以先用示例课程试一次。') +
+        LF.ui.empty(LF.t('还没有卡片'), LF.t('在字幕里点开一个词，按「创建卡片」，之后会在快忘记时提醒你复习。也可以先用示例课程试一次。')) +
         '<div class="lf-row" style="justify-content:center;gap:10px;margin-top:4px">' +
-        '<button class="lf-btn lf-btn--primary" data-go="player">' + LF.ui.rawIcon('play') + '<span>去示例课程</span></button>' +
-        '<button class="lf-btn" data-go="dictionary">' + LF.ui.rawIcon('book') + '<span>在词典里找词</span></button>' +
+        '<button class="lf-btn lf-btn--primary" data-go="player">' + LF.ui.rawIcon('play') + '<span>' + LF.t('去示例课程') + '</span></button>' +
+        '<button class="lf-btn" data-go="dictionary">' + LF.ui.rawIcon('book') + '<span>' + LF.t('在词典里找词') + '</span></button>' +
         '</div></div>';
       bindGo();
       return;
@@ -290,20 +290,20 @@
       view.innerHTML =
         '<div class="lf-card lf-review-done">' +
         '<div class="lf-review-done__mark">' + LF.ui.rawIcon('spark') + '</div>' +
-        '<h2>今天的复习完成了</h2>' +
-        '<p>' + (session.total ? '完成了 ' + session.completed + ' 张卡片，用时 ' + Math.max(1, Math.round(secs / 60)) + ' 分钟。' : '当前没有到期的卡片。') +
-        (hasMore ? '（另有 ' + (session.counts.cappedNew + session.counts.cappedReview) + ' 张待学习卡片因每日上限延后）' : '') + '</p>' +
+        '<h2>' + LF.t('今天的复习完成了') + '</h2>' +
+        '<p>' + (session.total ? LF.t('完成了 {0} 张卡片，用时 {1} 分钟。', session.completed, Math.max(1, Math.round(secs / 60))) : LF.t('当前没有到期的卡片。')) +
+        (hasMore ? LF.t('（另有 {0} 张待学习卡片因每日上限延后）', session.counts.cappedNew + session.counts.cappedReview) : '') + '</p>' +
         '<div class="lf-grid lf-grid--4" style="max-width:640px;margin:25px auto 25px">' +
-        '<div class="lf-stat"><div class="lf-stat__label">本次完成</div><div class="lf-stat__value">' + session.completed + '</div></div>' +
-        '<div class="lf-stat"><div class="lf-stat__label">重来</div><div class="lf-stat__value">' + session.again + '</div></div>' +
-        '<div class="lf-stat"><div class="lf-stat__label">30天留存率</div><div class="lf-stat__value">' + (ret.retentionPct != null ? ret.retentionPct + '%' : '—') + '</div></div>' +
-        '<div class="lf-stat"><div class="lf-stat__label">连续学习</div><div class="lf-stat__value">' + LF.streak() + '<small>天</small></div></div>' +
+        '<div class="lf-stat"><div class="lf-stat__label">' + LF.t('本次完成') + '</div><div class="lf-stat__value">' + session.completed + '</div></div>' +
+        '<div class="lf-stat"><div class="lf-stat__label">' + LF.t('重来') + '</div><div class="lf-stat__value">' + session.again + '</div></div>' +
+        '<div class="lf-stat"><div class="lf-stat__label">' + LF.t('30天留存率') + '</div><div class="lf-stat__value">' + (ret.retentionPct != null ? ret.retentionPct + '%' : '—') + '</div></div>' +
+        '<div class="lf-stat"><div class="lf-stat__label">' + LF.t('连续学习') + '</div><div class="lf-stat__value">' + LF.streak() + '<small>' + LF.t('天', LF.streak()) + '</small></div></div>' +
         '</div>' +
         '<div class="lf-row" style="justify-content:center;gap:10px;flex-wrap:wrap">' +
-        (hasMore ? '<button class="lf-btn" id="study-more">继续复习超出上限的卡片</button>' : '') +
-        (session.undoStack.length ? '<button class="lf-btn" id="undo-done">撤销上一张</button>' : '') +
-        '<button class="lf-btn lf-btn--primary" data-go="player">' + LF.ui.rawIcon('play') + '<span>继续看视频</span></button>' +
-        '<button class="lf-btn" data-go="dashboard">看看学习数据</button>' +
+        (hasMore ? '<button class="lf-btn" id="study-more">' + LF.t('继续复习超出上限的卡片') + '</button>' : '') +
+        (session.undoStack.length ? '<button class="lf-btn" id="undo-done">' + LF.t('撤销上一张') + '</button>' : '') +
+        '<button class="lf-btn lf-btn--primary" data-go="player">' + LF.ui.rawIcon('play') + '<span>' + LF.t('继续看视频') + '</span></button>' +
+        '<button class="lf-btn" data-go="dashboard">' + LF.t('看看学习数据') + '</button>' +
         '</div></div>';
       const moreBtn = document.getElementById('study-more');
       if (moreBtn) moreBtn.addEventListener('click', () => start(true));
@@ -321,59 +321,59 @@
 
     view.innerHTML =
       '<div class="lf-review">' +
-      '<div class="lf-review__bar"><span>进度 <b>' + session.completed + '</b> / ' + session.total + '（剩余 ' + session.queue.length + '）</span>' +
+      '<div class="lf-review__bar"><span>' + LF.t('进度 <b>{0}</b> / {1}（剩余 {2}）', session.completed, session.total, session.queue.length) + '</span>' +
       '<div class="lf-review__progress"><i style="width:' + pct + '%"></i></div>' +
-      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="undo" title="撤销上一张 (Z)"' + (session.undoStack.length ? '' : ' disabled') + '>撤销</button>' +
-      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="edit" title="编辑卡片 (E)">编辑</button>' +
-      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="del" title="删除这张卡片">' + LF.ui.rawIcon('trash') + '</button></div>' +
+      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="undo" title="' + LF.t('撤销上一张 (Z)') + '"' + (session.undoStack.length ? '' : ' disabled') + '>' + LF.t('撤销') + '</button>' +
+      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="edit" title="' + LF.t('编辑卡片 (E)') + '">' + LF.t('编辑') + '</button>' +
+      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="del" title="' + LF.t('删除这张卡片') + '">' + LF.ui.rawIcon('trash') + '</button></div>' +
       '<div class="lf-card lf-flash' + (session.revealed ? ' is-revealed' : '') + '">' +
       '<div class="lf-flash__inner">' +
       '<div class="lf-flash__front">' +
-      '<div class="lf-flash__eyebrow">' + LF.escapeHtml(card.source || '视频学习') + ' · ' + (card.sentence ? '在句子里理解' : '单词卡') + '</div>' +
+      '<div class="lf-flash__eyebrow">' + LF.escapeHtml(card.source || LF.t('视频学习')) + ' · ' + (card.sentence ? LF.t('在句子里理解') : LF.t('单词卡')) + '</div>' +
       (card.sentence ? '<div class="lf-flash__sentence">' + blankSentence(card) + '</div>' : '<div class="lf-flash__sentence lf-flash__sentence--empty">' + LF.escapeHtml(card.word) + '</div>') +
-      '<div class="lf-flash__prompt">这个词在这里是什么意思？</div>' +
-      '<button class="lf-btn lf-btn--primary" id="reveal">显示答案 <span class="lf-key" style="color:rgba(255,255,255,.8)">空格</span></button>' +
+      '<div class="lf-flash__prompt">' + LF.t('这个词在这里是什么意思？') + '</div>' +
+      '<button class="lf-btn lf-btn--primary" id="reveal">' + LF.t('显示答案') + ' <span class="lf-key" style="color:rgba(255,255,255,.8)">' + LF.t('空格') + '</span></button>' +
       '</div>' +
       '<div class="lf-flash__back">' +
       /* Zone A: 核心单词区 */
       '<section class="lf-flash__zone-head">' +
       '<div class="lf-row" style="justify-content:center;gap:10px;flex-wrap:wrap">' +
       '<div class="lf-flash__word">' + LF.escapeHtml(card.word) + '</div>' +
-      '<button class="lf-btn lf-btn--sm lf-btn--soft" id="lf-card-word-audio" title="播放单词真人发音">' + LF.ui.rawIcon('volume') + '<span>单词发音</span></button>' +
+      '<button class="lf-btn lf-btn--sm lf-btn--soft" id="lf-card-word-audio" title="' + LF.t('播放单词真人发音') + '">' + LF.ui.rawIcon('volume') + '<span>' + LF.t('单词发音') + '</span></button>' +
       '</div>' +
-      '<div class="lf-flash__reading">' + LF.escapeHtml([card.reading, card.base && card.base !== card.word ? '原形 ' + card.base : '', card.pos].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="lf-flash__reading">' + LF.escapeHtml([card.reading, card.base && card.base !== card.word ? LF.t('原形 {0}', card.base) : '', card.pos].filter(Boolean).join(' · ')) + '</div>' +
       (pitchHtml ? '<div class="lf-flash__pitch">' + pitchHtml + '</div>' : '') +
       '</section>' +
       /* Zone B: 词典释义区（结构化富文本 / 兼容旧纯文本卡片） */
       '<section class="lf-flash__zone-defs">' +
-      '<div class="lf-flash__zone-label">词典释义</div>' +
+      '<div class="lf-flash__zone-label">' + LF.t('词典释义') + '</div>' +
       renderCardDefinitions(card) +
       '</section>' +
       /* Zone C: 视频语境区（截图 + 原句 + 例句原声 + 翻译） */
       (card.sentence || card.hasImage || card.hasAudio
         ? '<section class="lf-flash__zone-ctx">' +
-          '<div class="lf-flash__zone-label">视频语境</div>' +
+          '<div class="lf-flash__zone-label">' + LF.t('视频语境') + '</div>' +
           '<div id="lf-card-img" class="lf-flash__img-wrap" hidden></div>' +
           '<div class="lf-flash__ctx">' +
           (card.sentence ? '<div class="lf-flash__ctx-sent">' + highlightSentence(card) + '</div>' : '') +
           (card.translation ? '<small>' + LF.escapeHtml(card.translation) + '</small>' : '') +
-          '<div class="lf-flash__ctx-ops"><button class="lf-btn lf-btn--sm lf-btn--soft" id="lf-card-sentence-audio" hidden title="播放视频例句原声">' + LF.ui.rawIcon('volume') + '<span>例句原声</span></button></div>' +
+          '<div class="lf-flash__ctx-ops"><button class="lf-btn lf-btn--sm lf-btn--soft" id="lf-card-sentence-audio" hidden title="' + LF.t('播放视频例句原声') + '">' + LF.ui.rawIcon('volume') + '<span>' + LF.t('例句原声') + '</span></button></div>' +
           '</div></section>'
         : '<div id="lf-card-img" class="lf-flash__img-wrap" hidden></div>') +
       /* Zone D: 个人笔记与来源信息 */
-      (card.note ? '<section class="lf-flash__note"><div class="lf-flash__note-lbl">个人笔记</div><div class="lf-flash__note-body">' + LF.escapeHtml(card.note) + '</div></section>' : '') +
+      (card.note ? '<section class="lf-flash__note"><div class="lf-flash__note-lbl">' + LF.t('个人笔记') + '</div><div class="lf-flash__note-body">' + LF.escapeHtml(card.note) + '</div></section>' : '') +
       '<div class="lf-flash__meta">' +
-      (card.source ? '<span>来源：' + LF.escapeHtml(card.source) + (card.sourceTime ? ' · ' + LF.escapeHtml(card.sourceTime) : '') + '</span>' : '') +
+      (card.source ? '<span>' + LF.t('来源：') + LF.escapeHtml(card.source) + (card.sourceTime ? ' · ' + LF.escapeHtml(card.sourceTime) : '') + '</span>' : '') +
       fsrsMetaHtml(card) +
-      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="known">标记为已掌握</button></div>' +
+      '<button class="lf-btn lf-btn--sm lf-btn--ghost" id="known">' + LF.t('标记为已掌握') + '</button></div>' +
       '</div></div></div>' +
       '<div class="lf-review__grades' + (session.revealed ? ' is-on' : '') + '">' +
-      '<button class="lf-grade" data-grade="again"><b>重来</b><span>' + LF.escapeHtml(previews.again.label) + '</span><em>完全没想起来</em></button>' +
-      '<button class="lf-grade" data-grade="hard"><b>困难</b><span>' + LF.escapeHtml(previews.hard.label) + '</span><em>想得很费力</em></button>' +
-      '<button class="lf-grade lf-grade--good" data-grade="good"><b>良好</b><span>' + LF.escapeHtml(previews.good.label) + '</span><em>正常想起来了</em></button>' +
-      '<button class="lf-grade" data-grade="easy"><b>简单</b><span>' + LF.escapeHtml(previews.easy.label) + '</span><em>一眼就会</em></button>' +
+      '<button class="lf-grade" data-grade="again"><b>' + LF.t('重来') + '</b><span>' + LF.escapeHtml(previews.again.label) + '</span><em>' + LF.t('完全没想起来') + '</em></button>' +
+      '<button class="lf-grade" data-grade="hard"><b>' + LF.t('困难') + '</b><span>' + LF.escapeHtml(previews.hard.label) + '</span><em>' + LF.t('想得很费力') + '</em></button>' +
+      '<button class="lf-grade lf-grade--good" data-grade="good"><b>' + LF.t('良好') + '</b><span>' + LF.escapeHtml(previews.good.label) + '</span><em>' + LF.t('正常想起来了') + '</em></button>' +
+      '<button class="lf-grade" data-grade="easy"><b>' + LF.t('简单') + '</b><span>' + LF.escapeHtml(previews.easy.label) + '</span><em>' + LF.t('一眼就会') + '</em></button>' +
       '</div>' +
-      '<div class="lf-review__hint">按 <span class="lf-key">空格</span> 看答案 · <span class="lf-key">1</span>–<span class="lf-key">4</span> 评分 · <span class="lf-key">E</span> 编辑 · <span class="lf-key">Z</span> 撤销</div>' +
+      '<div class="lf-review__hint">' + LF.t('按') + ' <span class="lf-key">' + LF.t('空格') + '</span> ' + LF.t('看答案 ·') + ' <span class="lf-key">1</span>–<span class="lf-key">4</span> ' + LF.t('评分 ·') + ' <span class="lf-key">E</span> ' + LF.t('编辑 ·') + ' <span class="lf-key">Z</span> ' + LF.t('撤销') + '</div>' +
       '</div>';
 
     document.getElementById('reveal')?.addEventListener('click', reveal);
@@ -390,13 +390,13 @@
       }
       if (LF.audio && LF.audio.play) {
         const r = await LF.audio.play({ term: card.base || card.word, reading: card.reading || '', lang: card.lang || 'ja' });
-        if (!r.ok) LF.toast(r.reason || '未找到该词的真人发音', 'warn');
+        if (!r.ok) LF.toast(r.reason || LF.t('未找到该词的真人发音'), 'warn');
       } else {
-        LF.toast('未找到该词的真人发音', 'warn');
+        LF.toast(LF.t('未找到该词的真人发音'), 'warn');
       }
     });
     document.getElementById('del')?.addEventListener('click', async () => {
-      if (!(await LF.ui.confirm('删除这张卡片？', '词会保留在单词本里，但不再进入复习。', '删除'))) return;
+      if (!(await LF.ui.confirm(LF.t('删除这张卡片？'), LF.t('词会保留在单词本里，但不再进入复习。'), LF.t('删除')))) return;
       await LF.deleteCard(card.id);
       session.queue.shift();
       session.total = Math.max(session.completed, session.total - 1);
@@ -410,7 +410,7 @@
         session.completedIds.add(card.id);
         session.completed++;
       }
-      LF.toast('已标记为已掌握，不再复习');
+      LF.toast(LF.t('已标记为已掌握，不再复习'));
       render();
     });
     view.querySelectorAll('[data-grade]').forEach((b) => b.addEventListener('click', () => grade(b.dataset.grade)));
@@ -453,7 +453,7 @@
     session.again = snap.again;
     session.completedIds = new Set(snap.completedIds);
     session.revealed = false;
-    LF.toast('已撤销上一次评分');
+    LF.toast(LF.t('已撤销上一次评分'));
     render();
   }
 
@@ -505,7 +505,7 @@
       session.queue.splice(insertAt, 0, head);
     }
     session.revealed = false;
-    LF.toast(requeue ? (g === 'again' ? '稍后再复习一次' : '已重新安排到本轮稍后') : '下次复习：' + LF.fsrs.formatInterval(card.due, Date.now(), card.intervalDays));
+    LF.toast(requeue ? (g === 'again' ? LF.t('稍后再复习一次') : LF.t('已重新安排到本轮稍后')) : LF.t('下次复习：{0}', LF.fsrs.formatInterval(card.due, Date.now(), card.intervalDays)));
     render();
   }
 

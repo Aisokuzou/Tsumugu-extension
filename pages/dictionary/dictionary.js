@@ -17,11 +17,11 @@
 
   const page = LF.ui.page({
     active: 'dictionary',
-    title: '词典',
-    subtitle: '独立日语词典查询：还原词典原始富文本排版、音调、真实词频与真人发音。',
+    title: LF.t('词典'),
+    subtitle: LF.t('独立日语词典查询：还原词典原始富文本排版、音调、真实词频与真人发音。'),
     actions: [
-      { label: managerOpen ? '收起词典库' : '管理词典库', icon: 'book', onClick: () => setManagerOpen(!managerOpen) },
-      { label: '打开播放器', icon: 'play', variant: 'primary', onClick: () => openTab('player') }
+      { label: managerOpen ? LF.t('收起词典库') : LF.t('管理词典库'), icon: 'book', onClick: () => setManagerOpen(!managerOpen) },
+      { label: LF.t('打开播放器'), icon: 'play', variant: 'primary', onClick: () => openTab('player') }
     ]
   });
 
@@ -38,8 +38,8 @@
   page.view.innerHTML =
     '<div class="lf-card lf-dict-manager" id="manage-drawer"' + (managerOpen ? '' : ' hidden') + '>' +
     '<div class="lf-card__head" style="margin-bottom:10px">' +
-    '<div><h2 class="lf-card__title">词典库与发音资源管理</h2><div class="lf-card__hint">在设置中心的「词典与查词」也可直接管理，所有更改实时同步</div></div>' +
-    '<button type="button" class="lf-btn lf-btn--sm lf-btn--ghost" id="close-manage">收起</button>' +
+    '<div><h2 class="lf-card__title">' + LF.t('词典库与发音资源管理') + '</h2><div class="lf-card__hint">' + LF.t('在设置中心的「词典与查词」也可直接管理，所有更改实时同步') + '</div></div>' +
+    '<button type="button" class="lf-btn lf-btn--sm lf-btn--ghost" id="close-manage">' + LF.t('收起') + '</button>' +
     '</div>' +
     '<div id="dict-manager-host"></div>' +
     '</div>' +
@@ -48,24 +48,23 @@
     '<div class="lf-row" style="gap:10px;flex-wrap:wrap">' +
     '<div class="lf-row lf-dict-search-wrap" style="flex:1;min-width:220px">' +
     LF.ui.rawIcon('search') +
-    '<input id="q" class="lf-dict-search" placeholder="输入日语单词、活用形或假名读音（按 / 聚焦）…" value="' + esc(query) + '" autocomplete="off">' +
-    '<button type="button" class="lf-btn lf-btn--sm lf-btn--ghost" id="q-clear" hidden aria-label="清空">×</button>' +
+    '<input id="q" class="lf-dict-search" placeholder="' + LF.t('输入日语单词、活用形或假名读音（按 / 聚焦）…') + '" value="' + esc(query) + '" autocomplete="off">' +
+    '<button type="button" class="lf-btn lf-btn--sm lf-btn--ghost" id="q-clear" hidden aria-label="' + LF.t('清空') + '">×</button>' +
     '<span class="lf-key">/</span></div>' +
-    '<button type="button" class="lf-btn lf-btn--primary" id="q-go" style="height:44px">查询</button>' +
+    '<button type="button" class="lf-btn lf-btn--primary" id="q-go" style="height:44px">' + LF.t('查询') + '</button>' +
     '</div>' +
     '<div class="lf-row lf-row--between" style="margin-top:10px;flex-wrap:wrap;gap:8px">' +
-    '<div class="lf-card__hint" id="count">正在准备词典…</div>' +
+    '<div class="lf-card__hint" id="count">' + LF.t('正在准备词典…') + '</div>' +
     '<div class="lf-row" style="gap:6px;flex-wrap:wrap">' +
-    '<button type="button" class="lf-btn lf-btn--sm lf-btn--ghost" id="quick-manage">' + LF.ui.rawIcon('book') + '<span>管理词典库 / 下载推荐词典</span></button>' +
+    '<button type="button" class="lf-btn lf-btn--sm lf-btn--ghost" id="quick-manage">' + LF.ui.rawIcon('book') + '<span>' + LF.t('管理词典库 / 下载推荐词典') + '</span></button>' +
     '</div></div></div>' +
 
     '<div id="lookup-stage"></div>' +
     '<div class="lf-card lf-card--pad0" id="results-card"><div id="results"></div></div>' +
 
     '<div class="lf-page-drop" id="page-drop" hidden aria-hidden="true">' +
-    '<div class="lf-page-drop__box">' + LF.ui.rawIcon('upload') +
-    '<b>松开鼠标即可导入 Yomitan 词典 ZIP</b>' +
-    '<span>支持一次拖入多个 ZIP 词典；按 Esc 或移出窗口可随时取消</span>' +
+    '<div class="lf-page-drop__box">' + LF.t('{0}<b>松开鼠标即可导入 Yomitan 词典 ZIP</b>', LF.ui.rawIcon('upload')) +
+    '<span>' + LF.t('支持一次拖入多个 ZIP 词典；按 Esc 或移出窗口可随时取消') + '</span>' +
     '</div></div>';
 
   const qEl = document.getElementById('q');
@@ -85,7 +84,7 @@
     const headerBtn = page.actions ? page.actions.querySelector('.lf-btn') : null;
     if (headerBtn) {
       const span = headerBtn.querySelector('span:last-child');
-      if (span) span.textContent = managerOpen ? '收起词典库' : '管理词典库';
+      if (span) span.textContent = managerOpen ? LF.t('收起词典库') : LF.t('管理词典库');
     }
     if (managerOpen && !dictManagerApi && LF.dictManager) {
       dictManagerApi = LF.dictManager.mount(manageHost, {
@@ -165,7 +164,7 @@
       return {
         surface: surface,
         reading: e[0] || '',
-        meaning: e[1] || '',
+        meaning: LF.gloss(surface, e[1] || ''),
         pos: e[2] || '',
         freq: typeof e[3] === 'number' ? e[3] : null,
         key: key,
@@ -173,7 +172,7 @@
         status: LF.statusOf(key),
         tracked: LF.isTracked(key),
         grammar: !!e[5],
-        source: '内置入门词库'
+        source: LF.t('内置入门词库')
       };
     });
   }
@@ -223,16 +222,16 @@
 
     const freqChips = freqs.length
       ? freqs.slice(0, 6).map((f) => {
-          const val = f.display || (f.frequencyMode === 'occurrence-based' ? Math.round(f.rank || 0).toLocaleString('zh-CN') + ' 次' : '#' + Math.round(f.rank || 0));
-          return '<span class="lf-freq-badge"><b>' + esc(f.title || '词频') + '</b><span>' + esc(val) + '</span></span>';
+          const val = f.display || (f.frequencyMode === 'occurrence-based' ? LF.t('{0} 次', Math.round(f.rank || 0).toLocaleString(LF.locale())) : '#' + Math.round(f.rank || 0));
+          return '<span class="lf-freq-badge"><b>' + esc(f.title || LF.t('词频')) + '</b><span>' + esc(val) + '</span></span>';
         }).join('')
-      : '<span class="lf-pill">词频未知</span>';
+      : '<span class="lf-pill">' + LF.t('词频未知') + '</span>';
 
     const pitchHtml = pitches.length ? LF.ui.pitchLines(pitches, reading) : '';
     const dictsHtml = LF.ui.dictSections(lookupRes, { dark: dark, defaultOpenCount: 4 });
     const kanjiHtml = kanjiList && kanjiList.length
       ? '<div class="lf-kanji-strip">' +
-        '<div class="lf-kanji-strip__title">汉字拆解</div>' +
+        '<div class="lf-kanji-strip__title">' + LF.t('汉字拆解') + '</div>' +
         '<div class="lf-kanji-strip__grid">' +
         kanjiList.map((k) => {
           const e = k.entries[0];
@@ -240,9 +239,9 @@
             '<div class="lf-kanji-card">' +
             '<div class="lf-kanji-card__ch">' + esc(k.character) + '</div>' +
             '<div class="lf-kanji-card__body">' +
-            (e.onyomi && e.onyomi.length ? '<div><span>音</span> ' + esc(e.onyomi.slice(0, 4).join('・')) + '</div>' : '') +
-            (e.kunyomi && e.kunyomi.length ? '<div><span>训</span> ' + esc(e.kunyomi.slice(0, 4).join('・')) + '</div>' : '') +
-            (e.meanings && e.meanings.length ? '<div class="lf-kanji-card__m">' + esc(e.meanings.slice(0, 4).join('；')) + '</div>' : '') +
+            (e.onyomi && e.onyomi.length ? '<div><span>' + LF.t('音') + '</span> ' + esc(e.onyomi.slice(0, 4).join('・')) + '</div>' : '') +
+            (e.kunyomi && e.kunyomi.length ? '<div><span>' + LF.t('训') + '</span> ' + esc(e.kunyomi.slice(0, 4).join('・')) + '</div>' : '') +
+            (e.meanings && e.meanings.length ? '<div class="lf-kanji-card__m">' + esc(e.meanings.slice(0, 4).join(LF.t('；'))) + '</div>' : '') +
             '</div></div>'
           );
         }).join('') +
@@ -262,10 +261,10 @@
       '<div class="lf-dict-detail__freqs">' + freqChips + '</div>' +
       '</div>' +
       '<div class="lf-dict-detail__ops">' +
-      '<button type="button" class="lf-btn lf-btn--sm" id="detail-audio" title="播放真人发音">' + LF.ui.rawIcon('volume') + '<span>真人发音</span></button>' +
+      '<button type="button" class="lf-btn lf-btn--sm" id="detail-audio" title="' + LF.t('播放真人发音') + '">' + LF.ui.rawIcon('volume') + '<span>' + LF.t('真人发音') + '</span></button>' +
       '<select class="lf-select" id="detail-audio-pick" hidden style="height:30px;font-size:11.5px;max-width:170px"></select>' +
-      '<button type="button" class="lf-btn lf-btn--sm lf-btn--primary" id="detail-card">' + (hasCard ? '✓ 已制卡' : '＋ 快捷制卡') + '</button>' +
-      '<button type="button" class="lf-btn lf-btn--sm" id="detail-custom-card">自定义制卡</button>' +
+      '<button type="button" class="lf-btn lf-btn--sm lf-btn--primary" id="detail-card">' + (hasCard ? LF.t('✓ 已制卡') : LF.t('＋ 快捷制卡')) + '</button>' +
+      '<button type="button" class="lf-btn lf-btn--sm" id="detail-custom-card">' + LF.t('自定义制卡') + '</button>' +
       '</div></div>' +
       '<div class="lf-dict-detail__status">' +
       Object.keys(LF.STATUS_LABEL).map((s) =>
@@ -276,7 +275,7 @@
       (pitchHtml ? '<div class="lf-dict-detail__pitch">' + pitchHtml + '</div>' : '') +
       (dictsHtml ? '<div class="lf-dict-detail__dicts">' + dictsHtml + '</div>' : '') +
       (!groups.length && builtinEntry
-        ? '<div class="lf-dict-detail__builtin"><div class="lf-dict-source">内置入门词库</div><div>' + esc(builtinEntry.meaning) + '</div></div>'
+        ? '<div class="lf-dict-detail__builtin"><div class="lf-dict-source">' + LF.t('内置入门词库') + '</div><div>' + esc(builtinEntry.meaning) + '</div></div>'
         : '') +
       kanjiHtml +
       '</div>';
@@ -287,7 +286,7 @@
         const st = b.dataset.detSt;
         await LF.setStatus(key, st, { source: 'manual', word: term, reading: reading, meaning: builtinEntry ? builtinEntry.meaning : '', lang: 'ja' });
         lookupStage.querySelectorAll('[data-det-st]').forEach((x) => x.classList.toggle('is-on', x.dataset.detSt === st));
-        LF.toast('已标记为「' + LF.STATUS_LABEL[st] + '」');
+        LF.toast(LF.t('已标记为「{0}」', LF.STATUS_LABEL[st]));
       });
     });
 
@@ -310,16 +309,16 @@
 
     audioBtn.addEventListener('click', async () => {
       audioBtn.disabled = true;
-      audioStatus.textContent = '正在查找真人录音…';
+      audioStatus.textContent = LF.t('正在查找真人录音…');
       try {
         const cands = await ensureAudioResolved();
         const idx = audioPick.hidden ? undefined : Number(audioPick.value);
         const r = await LF.audio.play({ term: term, reading: reading, candidates: cands, index: idx });
         if (r.ok) {
-          audioStatus.textContent = (r.isHuman ? '真人来源：' : '提示：') + r.sourceName;
+          audioStatus.textContent = (r.isHuman ? LF.t('真人来源：') : LF.t('提示：')) + r.sourceName;
         } else {
-          audioStatus.textContent = r.reason || '暂无真人发音';
-          LF.toast(r.reason || '未找到该词的真人发音', 'warn');
+          audioStatus.textContent = r.reason || LF.t('暂无真人发音');
+          LF.toast(r.reason || LF.t('未找到该词的真人发音'), 'warn');
         }
       } finally {
         audioBtn.disabled = false;
@@ -346,11 +345,11 @@
         sentence: '',
         translation: '',
         lang: 'ja',
-        source: '词典查询',
+        source: LF.t('词典查询'),
         anki: wordAudio ? { wordAudioData: wordAudio.dataUrl, wordAudioExt: wordAudio.ext } : {}
       });
-      LF.toast(r.existing ? '已经在复习队列里了' : '已创建卡片：' + term);
-      document.getElementById('detail-card').textContent = '✓ 已制卡';
+      LF.toast(r.existing ? LF.t('已经在复习队列里了') : LF.t('已创建卡片：{0}', term));
+      document.getElementById('detail-card').textContent = LF.t('✓ 已制卡');
     });
 
     document.getElementById('detail-custom-card').addEventListener('click', async () => {
@@ -369,7 +368,7 @@
           pitchPattern: pv && pv.pattern ? pv.pattern : '',
           freq: lookupRes && lookupRes.bestFrequency ? lookupRes.bestFrequency.rank : null,
           lang: 'ja',
-          source: '词典查询'
+          source: LF.t('词典查询')
         },
         lookupRes: lookupRes,
         builtinMeaning: builtinEntry ? builtinEntry.meaning : '',
@@ -408,7 +407,7 @@
       '</div>' +
       '<div class="lf-dict-result__side">' +
       '<span class="lf-chip lf-chip--dot lf-chip--' + e.status.toLowerCase() + '">' + LF.STATUS_LABEL[e.status] + '</span>' +
-      (hasCard ? '<span class="lf-pill" style="color:var(--lf-teal)">已制卡</span>' : '') +
+      (hasCard ? '<span class="lf-pill" style="color:var(--lf-teal)">' + LF.t('已制卡') + '</span>' : '') +
       '</div></div></div>'
     );
   }
@@ -428,8 +427,8 @@
         .sort((a, b) => (a.freq ?? 999999) - (b.freq ?? 999999) || a.surface.localeCompare(b.surface))
         .slice(0, 36);
       countEl.textContent = (stats.total
-        ? '已安装 ' + stats.total + ' 本词典（' + (stats.terms || 0).toLocaleString('zh-CN') + ' 词条 · ' + (stats.frequency || 0).toLocaleString('zh-CN') + ' 词频 · ' + (stats.pitch || 0).toLocaleString('zh-CN') + ' 音调）· 点击任意词或输入搜索'
-        : '尚未导入外部词典 · 以下展示内置高频入门词，点右侧「管理词典库」导入或下载推荐词典');
+        ? LF.t('已安装 {0} 本词典（{1} 词条 · {2} 词频 · {3} 音调）· 点击任意词或输入搜索', stats.total, (stats.terms || 0).toLocaleString(LF.locale()), (stats.frequency || 0).toLocaleString(LF.locale()), (stats.pitch || 0).toLocaleString(LF.locale()))
+        : LF.t('尚未导入外部词典 · 以下展示内置高频入门词，点右侧「管理词典库」导入或下载推荐词典'));
       results.innerHTML = list.map(compactResultRow).join('');
       bindListClicks();
       return;
@@ -464,19 +463,17 @@
         pos: (r.tags || []).slice(0, 2).join(' · '),
         key: k,
         status: LF.statusOf(k),
-        source: r.dictTitle || '导入词典'
+        source: r.dictTitle || LF.t('导入词典')
       });
     });
 
     const exactCount = lookupRes && lookupRes.groups ? lookupRes.groups.reduce((s, g) => s + (g.entries ? g.entries.length : 0), 0) : 0;
-    countEl.textContent = '「' + q + '」' + (info && info.inflected ? ' → 原形「' + lookupTerm + '」' : '') +
-      ' · 命中 ' + (lookupRes && lookupRes.groups ? lookupRes.groups.length : 0) + ' 本词典（' + exactCount + ' 条精确释义）' +
-      (related.length ? ' · 相关词条 ' + related.length + ' 个' : '');
+    countEl.textContent = LF.t('「{0}」{1} · 命中 {2} 本词典（{3} 条精确释义）{4}', q, info && info.inflected ? ' ' + LF.t('→ 原形「{0}」', lookupTerm) : '', lookupRes && lookupRes.groups ? lookupRes.groups.length : 0, exactCount, related.length ? ' ' + LF.t('· 相关词条 {0} 个', related.length) : '');
 
     if (related.length) {
       resultsCard.hidden = false;
       results.innerHTML =
-        '<div class="lf-word-head" style="padding:10px 16px;border-bottom:1px solid var(--lf-line)">相关词条（点击查看完整富文本释义）</div>' +
+        '<div class="lf-word-head" style="padding:10px 16px;border-bottom:1px solid var(--lf-line)">' + LF.t('相关词条（点击查看完整富文本释义）') + '</div>' +
         related.slice(0, 24).map(compactResultRow).join('');
       bindListClicks();
     } else {
@@ -536,7 +533,7 @@
     if (pending && pending.word) {
       query = pending.word;
       qEl.value = pending.word;
-      LF.toast('从右键菜单选择了「' + pending.word.slice(0, 24) + '」');
+      LF.toast(LF.t('从右键菜单选择了「{0}」', pending.word.slice(0, 24)));
       chrome.storage.local.remove('lf.pendingCard');
     }
   }

@@ -1,0 +1,17 @@
+{
+  "description": {
+    "message": "看日语视频时，点一下字幕就能查词，还能制卡和复习。支持 YouTube、本地视频和日语网页。"
+  },
+  "openMenu": {
+    "message": "打开 Tsumugu 菜单"
+  },
+  "toggleSubtitles": {
+    "message": "显示 / 隐藏字幕"
+  },
+  "createCard": {
+    "message": "为上次查询的单词制卡"
+  },
+  "markPage": {
+    "message": "标注本页日语"
+  }
+}

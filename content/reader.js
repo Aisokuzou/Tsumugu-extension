@@ -319,11 +319,11 @@
     const bar = document.createElement('div');
     bar.className = 'tsg-ui tsg-legend';
     bar.innerHTML =
-      '<span><b>紡</b> 网页日语阅读</span>' +
-      '<span class="tsg-legend__count" data-count>分析中…</span>' +
-      '<span class="tsg-legend__hint">点词查词 · 按 Alt+W 退出</span>' +
-      '<button type="button" class="tsg-legend__x" data-rescan title="扫描新加载的内容">扫描新增</button>' +
-      '<button type="button" class="tsg-legend__x" data-off>退出标注</button>';
+      '<span>' + LF.t('<b>紡</b> 网页日语阅读') + '</span>' +
+      '<span class="tsg-legend__count" data-count>' + LF.t('分析中…') + '</span>' +
+      '<span class="tsg-legend__hint">' + LF.t('点词查词 · 按 Alt+W 退出') + '</span>' +
+      '<button type="button" class="tsg-legend__x" data-rescan title="' + LF.t('扫描新加载的内容') + '">' + LF.t('扫描新增') + '</button>' +
+      '<button type="button" class="tsg-legend__x" data-off>' + LF.t('退出标注') + '</button>';
     document.documentElement.appendChild(bar);
     bar.querySelector('[data-off]').addEventListener('click', () => deactivate());
     bar.querySelector('[data-rescan]').addEventListener('click', () => rescan());
@@ -333,7 +333,7 @@
   function paintLegend() {
     if (!S.legend) return;
     const n = S.legend.querySelector('[data-count]');
-    if (n) n.textContent = S.busy ? '分析中… ' + S.tokens + ' 词' : S.tokens + ' 个词';
+    if (n) n.textContent = S.busy ? LF.t('分析中… {0} 词', S.tokens) : LF.t('{0} 个词', S.tokens);
   }
 
   async function rescan() {
@@ -344,7 +344,7 @@
     await annotateNodes(nodes, S.gen);
     S.busy = false;
     paintLegend();
-    readerToast('已扫描新增内容，共 ' + S.tokens + ' 个可查词');
+    readerToast(LF.t('已扫描新增内容，共 {0} 个可查词', S.tokens));
   }
 
   async function activate() {
@@ -352,12 +352,12 @@
     if (!window.LF || !LF.load) return;
     await LF.load();
     if (LF.data.settings.web && LF.data.settings.web.readerEnabled === false) {
-      readerToast('已在设置中关闭网页标注功能');
+      readerToast(LF.t('已在设置中关闭网页标注功能'));
       return;
     }
     syncDisplayClasses();
     if (japaneseCount() < 30) {
-      readerToast('当前页面日语正文较少，换一篇日语文章试试');
+      readerToast(LF.t('当前页面日语正文较少，换一篇日语文章试试'));
       return;
     }
     S.active = true;
@@ -373,7 +373,7 @@
     if (gen !== S.gen) return;
     S.busy = false;
     paintLegend();
-    readerToast(S.tokens ? '已无损标注 ' + S.tokens + ' 个日语词' : '未发现可标注的日语正文');
+    readerToast(S.tokens ? LF.t('已无损标注 {0} 个日语词', S.tokens) : LF.t('未发现可标注的日语正文'));
   }
 
   function deactivate() {
@@ -394,7 +394,7 @@
     S.wrapped = [];
     S.tokens = 0;
     if (S.legend) { S.legend.remove(); S.legend = null; }
-    readerToast('已无损恢复原网页');
+    readerToast(LF.t('已无损恢复原网页'));
   }
 
   function toggle(force) {
@@ -487,6 +487,12 @@
 
   window.addEventListener('lf-change', (e) => {
     if (!S.active || !e.detail) return;
+    if (e.detail.what === 'language') {
+      S.legend?.remove();
+      mountLegend();
+      paintLegend();
+      return;
+    }
     if (e.detail.what === 'settings') {
       syncDisplayClasses();
       return;

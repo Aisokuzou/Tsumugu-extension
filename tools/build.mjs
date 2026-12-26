@@ -28,7 +28,7 @@ function walk(dir, out = []) {
 
 const ALLOWED_UNDERSCORE_DIRS = new Set(['_locales', '_metadata', '_platform_specific']);
 const DIST_FILES = ['manifest.json', 'background.js', 'welcome.js', 'welcome.css', 'index.html', 'LICENSES.txt'];
-const DIST_DIRS = ['lib', 'content', 'data', 'pages', 'icons', 'vendor'];
+const DIST_DIRS = ['lib', 'content', 'data', 'pages', 'icons', 'vendor', 'locales', '_locales'];
 const ALLOWED_DIST_ITEMS = new Set([...DIST_FILES, ...DIST_DIRS, ...ALLOWED_UNDERSCORE_DIRS]);
 function checkDistHygiene(distDir) {
   function scan(dir, depth) {
@@ -136,6 +136,67 @@ for (const p of pages) {
   }
   if (/<[^>]*\son[a-z]+\s*=/i.test(html)) fail(p + ' contains an inline event handler');
 }
+
+/* ---------------------------------------------------------------- languages */
+/* Every text of the interface must exist in all languages: nothing may show up in Chinese in
+   the English version. Texts are LF.t('...') in scripts, data-i18n and <title> in pages. */
+const HAN = /[\u4e00-\u9fff]/;
+const KANA = /[\u3040-\u30ff]/;
+/* Han characters that are Japanese, data or logic, not texts of the interface. */
+const NOT_TEXT = {
+  'lib/ja-analyzer.js': true,
+  'lib/kuromoji-engine.js': true,
+  'data/dictionary.js': true,
+  'lib/core.js': /简体中文|繁體中文|日本語|^中文$|真人|^的 了|^是 在|音频|自定义|用户|^下载后离线使用/
+};
+const JAPANESE = new Set(('私 駅 店 日本 日本語 学生 先生 学校 友達 時間 今日 明日 大丈夫 人 何 今 行 来 助 紡 京都 preview:今日 preview:駅 preview:店').split(' '));
+const texts = new Set();
+for (const file of scripts) {
+  const rel = path.relative(ROOT, file);
+  const code = fs.readFileSync(file, 'utf8');
+  const rest = code.replace(/\bLF\.t\('((?:[^'\\\n]|\\.)*)'/g, (all, key) => {
+    texts.add(key.replace(/\\n/g, '\n').replace(/\\(.)/g, '$1'));
+    return 'LF.t(0';
+  });
+  if (NOT_TEXT[rel] === true) continue;
+  rest.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, '')).split('\n').forEach((line, i) => {
+    for (const [, one, tpl] of line.replace(/\/\/ .*$/, '').matchAll(/'((?:[^'\\]|\\.)*)'|`([^`]*)`/g)) {
+      const s = one ?? tpl;
+      if (HAN.test(s) && !KANA.test(s) && !JAPANESE.has(s) && !(NOT_TEXT[rel] && NOT_TEXT[rel].test(s))) {
+        if (!/<b>日本語<\/b>/.test(s)) fail(rel + ':' + (i + 1) + ' has a text without LF.t: ' + s.slice(0, 60));
+      }
+    }
+  });
+}
+for (const p of pages) {
+  if (!exists(p)) continue;
+  const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
+  const rest = html.replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<title>(.*?)<\/title>/, (all, key) => { if (HAN.test(key)) texts.add(key); return ''; })
+    .replace(/<(\w+)[^>]*\sdata-i18n[^>]*>([\s\S]*?)<\/\1>/g, (all, tag, key) => { texts.add(key.trim()); return ''; });
+  if (HAN.test(rest)) fail(p + ' has a text without data-i18n: ' + rest.split('\n').find((l) => HAN.test(l)).trim().slice(0, 60));
+}
+const words = Object.keys(new Function('window', 'globalThis', 'self', fs.readFileSync(path.join(ROOT, 'data/dictionary.js'), 'utf8').replace(/^export .*$/gm, '') + ';return (window.LF_DICT || globalThis.LF_DICT || self.LF_DICT).ja')(...Array(3).fill({})));
+const marks = (s) => [...new Set(s.replace(/\{\d\|[^{}]*\}/g, '').match(/\{\w+\}|<\/?\w+/g) || [])].sort().join(' ');
+for (const lang of ['en', 'zh-Hant']) {
+  const table = JSON.parse(fs.readFileSync(path.join(ROOT, 'locales', lang + '.json'), 'utf8'));
+  for (const key of texts) {
+    const s = table.ui[key];
+    if (!s) fail('locales/' + lang + '.json has no translation for: ' + key.slice(0, 80));
+    else if (marks(s) !== marks(key)) fail('locales/' + lang + '.json: {n} or tags differ in: ' + key.slice(0, 80));
+    else if (lang === 'en' && HAN.test(s.replace(/「[^」]*」|《[^》]*》|<b>[^<]*<\/b>/g, '').replace(/日本語|京都|音楽|拍手|紡ぐ/g, ''))) fail('locales/en.json still has Chinese in: ' + key.slice(0, 80));
+  }
+  Object.keys(table.ui).forEach((key) => { if (!texts.has(key)) fail('locales/' + lang + '.json has an unused text: ' + key.slice(0, 80)); });
+  words.forEach((w) => { if (!table.words[w]) fail('locales/' + lang + '.json has no meaning for: ' + w); });
+}
+const messages = (dir) => JSON.parse(fs.readFileSync(path.join(ROOT, '_locales', dir, 'messages.json'), 'utf8'));
+const used = JSON.stringify(manifest).match(/__MSG_\w+?__/g).map((m) => m.slice(6, -2));
+for (const dir of ['zh_CN', 'zh_TW', 'en']) {
+  const m = messages(dir);
+  used.forEach((k) => { if (!m[k] || !m[k].message) fail('_locales/' + dir + ' has no text for ' + k); });
+  if (m.description && m.description.message.length > 132) fail('_locales/' + dir + ': the description is over 132 characters');
+}
+notes.push(texts.size + ' texts and ' + words.length + ' word meanings in 3 languages');
 
 /* ------------------------------------------------------------------ copy out */
 if (!CHECK_ONLY) {

@@ -1,0 +1,17 @@
+{
+  "description": {
+    "message": "Click a word in Japanese subtitles to look it up, make cards and review them. For YouTube, video files and Japanese web pages."
+  },
+  "openMenu": {
+    "message": "Open the Tsumugu menu"
+  },
+  "toggleSubtitles": {
+    "message": "Show or hide subtitles"
+  },
+  "createCard": {
+    "message": "Make a card for the last word you looked up"
+  },
+  "markPage": {
+    "message": "Mark the Japanese on this page"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "description": {
+    "message": "看日語影片時，點一下字幕就能查詞，還能製卡和複習。支援 YouTube、本機影片和日語網頁。"
+  },
+  "openMenu": {
+    "message": "打開 Tsumugu 選單"
+  },
+  "toggleSubtitles": {
+    "message": "顯示／隱藏字幕"
+  },
+  "createCard": {
+    "message": "為上次查詢的單字製卡"
+  },
+  "markPage": {
+    "message": "標註本頁日語"
+  }
+}

@@ -8,39 +8,40 @@
   <link rel="stylesheet" href="welcome.css">
 </head>
 <body class="wf">
-  <main class="wf-main">
+  <main class="wf-main" hidden>
     <header class="wf-head">
       <span id="brand-mark"></span>
       <div>
-        <h1>欢迎使用 Tsumugu</h1>
-        <p>看日语视频时，点一下字幕里的词就能查，还能做成卡片复习。</p>
+        <h1 data-i18n>欢迎使用 Tsumugu</h1>
+        <p data-i18n>看日语视频时，点一下字幕里的词就能查，还能做成卡片复习。</p>
       </div>
+      <select class="lf-select wf-lang" id="lang" aria-label="Language"></select>
     </header>
 
     <section class="lf-card">
-      <h2>先下载词典和发音</h2>
-      <p class="wf-note">这些都是免费的开放资源，可以不下载。不下载也能用，只是内置的词比较少。以后在「设置 → 词典与查词」里随时能下载或删除。</p>
+      <h2 data-i18n>先下载词典和发音</h2>
+      <p class="wf-note" data-i18n>这些都是免费的开放资源，可以不下载。不下载也能用，只是内置的词比较少。以后在「设置 → 词典与查词」里随时能下载或删除。</p>
       <div id="picks"></div>
       <div class="wf-actions">
-        <button type="button" class="lf-btn lf-btn--primary" id="download">下载选中的</button>
-        <button type="button" class="lf-btn" id="cancel" hidden>取消</button>
+        <button type="button" class="lf-btn lf-btn--primary" id="download" data-i18n>下载选中的</button>
+        <button type="button" class="lf-btn" id="cancel" hidden data-i18n>取消</button>
         <span id="total" class="wf-note"></span>
       </div>
-      <p class="wf-note">已经有自己的词典或日语发音库？在<a href="pages/settings/index.html#dictionary">设置</a>里可以导入或关联。</p>
+      <p class="wf-note" data-i18n>已经有自己的词典或日语发音库？在<a href="pages/settings/index.html#dictionary">设置</a>里可以导入或关联。</p>
     </section>
 
     <section class="lf-card">
-      <h2>然后找个视频看</h2>
-      <p class="wf-note">打开有日语字幕的 YouTube 视频，字幕会自动显示。其他视频网站需要你先在 Tsumugu 菜单里点「在这个网站使用」。</p>
+      <h2 data-i18n>然后找个视频看</h2>
+      <p class="wf-note" data-i18n>打开有日语字幕的 YouTube 视频，字幕会自动显示。其他视频网站需要你先在 Tsumugu 菜单里点「在这个网站使用」。</p>
       <div class="wf-actions">
-        <a class="lf-btn lf-btn--primary" href="https://www.youtube.com/">打开 YouTube</a>
-        <a class="lf-btn" href="pages/player/index.html?demo=wp25-yuriko">先用示例视频试试</a>
+        <a class="lf-btn lf-btn--primary" href="https://www.youtube.com/" data-i18n>打开 YouTube</a>
+        <a class="lf-btn" href="pages/player/index.html?demo=wp25-yuriko" data-i18n>先用示例视频试试</a>
       </div>
     </section>
 
     <section class="lf-card">
-      <h2>你的数据</h2>
-      <p class="wf-note">学习记录、词典和卡片保存在这台电脑的浏览器里，Tsumugu 没有账号，也不会收集它们。本机没有某个词的录音时，会把这个词发给 Wiktionary 查找发音；不想这样，可以在<a href="pages/settings/index.html#dictionary">设置</a>里关掉。</p>
+      <h2 data-i18n>你的数据</h2>
+      <p class="wf-note" data-i18n>学习记录、词典和卡片保存在这台电脑的浏览器里，Tsumugu 没有账号，也不会收集它们。本机没有某个词的录音时，会把这个词发给 Wiktionary 查找发音；不想这样，可以在<a href="pages/settings/index.html#dictionary">设置</a>里关掉。</p>
     </section>
   </main>
 

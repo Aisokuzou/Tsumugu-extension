@@ -43,14 +43,15 @@ Download the new version and replace the old `Tsumugu` folder with the new one, 
 
 ## First steps
 
-1. A welcome page (开始使用) opens after installing. Download the free dictionaries and recordings you want, or skip this.
-2. For English definitions, tick 日英词典 (Japanese–English dictionary) on that page. You can also add it later in the settings.
+1. A welcome page opens after installing. You can choose the interface language at its top right. Download the free dictionaries and recordings you want, or skip this.
+2. For full English definitions, keep **Japanese–English dictionary** ticked on that page. You can also add it later in the settings.
 3. Open a YouTube video that has Japanese subtitles and click a word.
-4. To use another video site, open it, click the Tsumugu icon at the top right of the browser, then click 在这个网站使用 ("Use on this site").
+4. To use another video site, open it, click the Tsumugu icon at the top right of the browser, then click **Use on this site**.
 
 ## Good to know
 
-- **The interface is only in Simplified Chinese for now.** The built-in definitions are in Chinese; Japanese–English and Japanese–Japanese dictionaries can be downloaded.
+- The interface is available in English, Simplified Chinese and Traditional Chinese. It follows your browser at first; change it in **Settings → Appearance and language**.
+- The built-in dictionary follows the interface language. The other dictionaries you can download explain words in English, Chinese or Japanese.
 - Speech recognition is experimental, needs a recent desktop Chrome, and makes mistakes.
 - Pictures and audio may not be available for protected videos.
 

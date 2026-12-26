@@ -113,21 +113,21 @@ async function fetchTimed(url, timeoutMs) {
 
 async function fetchVerifiedAudio(url, sourceId) {
   if (String(url || '').startsWith('local-sqlite://')) {
-    if (!LF.fushiCompat || !LF.fushiCompat.localAudio) throw new Error('本地音频模块未就绪');
+    if (!LF.fushiCompat || !LF.fushiCompat.localAudio) throw new Error(LF.t('本地音频模块未就绪'));
     const fetched = await LF.fushiCompat.localAudio.fetchAudio(url);
     const u8 = fetched.bytes;
     if (!u8 || u8.byteLength < 200 || u8.byteLength > MAX_AUDIO_BYTES) {
-      throw new Error('本地音频体积异常');
+      throw new Error(LF.t('本地音频体积异常'));
     }
     const info = detectAudioMimeAndExt(u8, '', fetched.file);
-    if (!info) throw new Error('本地音频数据格式无效');
+    if (!info) throw new Error(LF.t('本地音频数据格式无效'));
     const dataUrl = 'data:' + info.mime + ';base64,' + bytesToBase64(u8);
     return { ok: true, dataUrl, mime: info.mime, ext: info.ext, bytes: u8.byteLength };
   }
-  if (!isAllowedAudioUrl(url)) throw new Error('不允许的音频来源地址');
+  if (!isAllowedAudioUrl(url)) throw new Error(LF.t('不允许的音频来源地址'));
   if (audioBlobCache.has(url)) return audioBlobCache.get(url);
   if (!(await hasAudioOriginPermission([url]))) {
-    const err = new Error('浏览器未授予该在线音源的跨站访问权限，建议在设置中关联本地真人发音库');
+    const err = new Error(LF.t('浏览器未授予该在线音源的跨站访问权限，建议在设置中关联本地真人发音库'));
     err.code = 'host-permission';
     throw err;
   }
@@ -135,11 +135,11 @@ async function fetchVerifiedAudio(url, sourceId) {
   if (!resp.ok) throw new Error('HTTP ' + resp.status);
   const buf = await resp.arrayBuffer();
   if (!buf || buf.byteLength < 600 || buf.byteLength > MAX_AUDIO_BYTES) {
-    throw new Error('音频体积异常');
+    throw new Error(LF.t('音频体积异常'));
   }
   const u8 = new Uint8Array(buf);
   const info = detectAudioMimeAndExt(u8, resp.headers.get('content-type'), url);
-  if (!info) throw new Error('返回内容不是有效音频');
+  if (!info) throw new Error(LF.t('返回内容不是有效音频'));
   const dataUrl = 'data:' + info.mime + ';base64,' + bytesToBase64(u8);
   const out = { ok: true, dataUrl: dataUrl, mime: info.mime, ext: info.ext, bytes: buf.byteLength };
   if (audioBlobCache.size > 60) audioBlobCache.clear();
@@ -152,7 +152,7 @@ async function resolveVoicePack(term, reading) {
   if (!hit) return [];
   const u8 = new Uint8Array(hit.data);
   return [{
-    sourceId: 'tofugu', sourceName: 'Tofugu / WaniKani', label: 'Tofugu 真人 (' + hit.reading + ')',
+    sourceId: 'tofugu', sourceName: 'Tofugu / WaniKani', label: LF.t('Tofugu 真人 ({0})', hit.reading),
     url: 'https://github.com/tofugu/japanese-vocabulary-pronunciation-audio#' + encodeURIComponent(hit.key),
     dataUrl: 'data:audio/mpeg;base64,' + bytesToBase64(u8), mime: 'audio/mpeg', ext: 'mp3', bytes: u8.length, isHuman: true
   }];
@@ -163,7 +163,7 @@ async function resolveJisho(term, reading, diag) {
   const urls = [];
   const searchUrl = 'https://jisho.org/search/' + encodeURIComponent(term);
   if (!(await hasAudioOriginPermission([searchUrl]))) {
-    if (diag) diag.onlineErrors.push({ source: 'jisho', code: 'host-permission', message: '未授予 Jisho.org 访问权限' });
+    if (diag) diag.onlineErrors.push({ source: 'jisho', code: 'host-permission', message: LF.t('未授予 Jisho.org 访问权限') });
     return [];
   }
   try {
@@ -188,7 +188,7 @@ async function resolveJisho(term, reading, diag) {
           urls.push({
             sourceId: 'jisho',
             sourceName: 'Jisho.org',
-            label: 'Jisho.org 真人' + (aRead ? ' (' + aRead + ')' : ''),
+            label: LF.t('Jisho.org 真人{0}', aRead ? ' (' + aRead + ')' : ''),
             url: src,
             isHuman: true
           });
@@ -204,7 +204,7 @@ async function resolveWiktionary(term, reading, diag) {
   const wantRead = kataToHiraAudio(reading || '');
   const titles = Array.from(new Set([term, wantRead].filter(Boolean)));
   if (!(await hasAudioOriginPermission(['https://ja.wiktionary.org/', 'https://commons.wikimedia.org/']))) {
-    if (diag) diag.onlineErrors.push({ source: 'wiktionary', code: 'host-permission', message: '未授予 Wiktionary 访问权限' });
+    if (diag) diag.onlineErrors.push({ source: 'wiktionary', code: 'host-permission', message: LF.t('未授予 Wiktionary 访问权限') });
     return [];
   }
   try {
@@ -246,7 +246,7 @@ async function resolveWiktionary(term, reading, diag) {
       out.push({
         sourceId: 'wiktionary',
         sourceName: isLingua ? 'Lingua Libre (CC)' : 'Wiktionary (CC)',
-        label: (isLingua ? 'Lingua Libre 真人' : 'Wiktionary 真人') + ' · ' + name.slice(0, 28),
+        label: (isLingua ? LF.t('Lingua Libre 真人') : LF.t('Wiktionary 真人')) + ' · ' + name.slice(0, 28),
         url: ii.url,
         isHuman: true
       });
@@ -274,8 +274,8 @@ async function resolveCustomOrLocal(src, term, reading) {
         .slice(0, 5)
         .map((x) => ({
           sourceId: src.id,
-          sourceName: src.name || '本地音频',
-          label: x.name ? (src.id === 'local-server' ? '本地 · ' : '') + String(x.name) : (src.name || '本地音频'),
+          sourceName: src.name || LF.t('本地音频'),
+          label: x.name ? (src.id === 'local-server' ? LF.t('本地 ·') + ' ' : '') + String(x.name) : (src.name || LF.t('本地音频')),
           url: String(x.url),
           isHuman: true
         }));
@@ -283,8 +283,8 @@ async function resolveCustomOrLocal(src, term, reading) {
     if (ct.startsWith('audio/')) {
       return [{
         sourceId: src.id,
-        sourceName: src.name || '自定义音频',
-        label: src.name || '自定义音频',
+        sourceName: src.name || LF.t('自定义音频'),
+        label: src.name || LF.t('自定义音频'),
         url: url,
         isHuman: true
       }];
@@ -349,15 +349,23 @@ function urlFor(path, query) {
   return chrome.runtime.getURL(path) + (query ? '?' + query : '');
 }
 
+/* Texts made here (errors, right-click menu) follow the language chosen in Tsumugu. */
+async function useLanguage() {
+  const got = await chrome.storage.local.get(['lf.settings']);
+  return LF.loadLanguage(LF.withDefaults(got['lf.settings'] || {}));
+}
+let languageReady = useLanguage().catch(() => {});
+
 async function updateBadge() {
   try {
+    await languageReady;
     const got = await chrome.storage.local.get(['lf.cards']);
     const cards = got['lf.cards'] || [];
     const now = Date.now();
     const due = cards.filter((c) => !c.suspended && (!c.due || c.due <= now)).length;
     await chrome.action.setBadgeBackgroundColor({ color: '#d9534a' });
     await chrome.action.setBadgeText({ text: due ? (due > 99 ? '99+' : String(due)) : '' });
-    await chrome.action.setTitle({ title: due ? `Tsumugu · ${due} 张卡片待复习` : 'Tsumugu' });
+    await chrome.action.setTitle({ title: due ? LF.t('Tsumugu · {0} 张卡片待复习', due) : 'Tsumugu' });
   } catch (e) {
     /* action may be unavailable while the worker starts */
   }
@@ -440,24 +448,29 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   updateBadge();
   syncSites();
   if (details.reason === 'install') chrome.tabs.create({ url: urlFor('index.html') });
+  await languageReady;
+  createMenus();
+});
+
+function createMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: 'lf-lookup',
-      title: '用 Tsumugu 查询“%s”',
+      title: LF.t('用 Tsumugu 查询“%s”'),
       contexts: ['selection']
     });
     chrome.contextMenus.create({
       id: 'lf-create-card',
-      title: '用 Tsumugu 为“%s”制卡',
+      title: LF.t('用 Tsumugu 为“%s”制卡'),
       contexts: ['selection']
     });
     chrome.contextMenus.create({
       id: 'lf-reader',
-      title: 'Tsumugu：标注本页日语',
+      title: LF.t('Tsumugu：标注本页日语'),
       contexts: ['page']
     });
   });
-});
+}
 
 chrome.runtime.onStartup.addListener(() => { updateBadge(); updateIcon(); syncSites(); });
 
@@ -509,6 +522,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     toggleReader(msg.tabId)
       .then((res) => sendResponse({ ok: true, active: !!(res && res.active) }))
       .catch((e) => sendResponse({ ok: false, error: String(e && e.message || e) }));
+    return true;
+  }
+  if (msg.type === 'lf-texts') {
+    if (!LF.UI_LANGS.some((l) => l[0] === msg.lang)) return;
+    LF.fetchTexts(msg.lang).then(sendResponse, () => sendResponse(null));
     return true;
   }
   if (msg.type === 'lf-ja-analyze') {
@@ -613,12 +631,12 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     try {
       parsed = new URL(rawUrl);
     } catch (e) {
-      sendResponse({ ok: false, error: '无效的 AnkiConnect 地址' });
+      sendResponse({ ok: false, error: LF.t('无效的 AnkiConnect 地址') });
       return;
     }
     const localHosts = ['127.0.0.1', 'localhost', '[::1]', '::1'];
     if (parsed.protocol !== 'http:' || !localHosts.includes(parsed.hostname)) {
-      sendResponse({ ok: false, error: '出于安全限制，AnkiConnect 仅允许连接本机地址（127.0.0.1 / localhost）' });
+      sendResponse({ ok: false, error: LF.t('出于安全限制，AnkiConnect 仅允许连接本机地址（127.0.0.1 / localhost）') });
       return;
     }
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -638,8 +656,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       .catch((e) => {
         if (timer) clearTimeout(timer);
         const message = e && e.name === 'AbortError'
-          ? '连接 Anki 超时，请确认 Anki 已打开'
-          : (e && e.message ? e.message : '无法连接 AnkiConnect');
+          ? LF.t('连接 Anki 超时，请确认 Anki 已打开')
+          : (e && e.message ? e.message : LF.t('无法连接 AnkiConnect'));
         sendResponse({ ok: false, error: message });
       });
     return true;
@@ -648,7 +666,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const windowId = sender.tab.windowId;
     chrome.tabs.captureVisibleTab(windowId, { format: 'png' }, (dataUrl) => {
       if (chrome.runtime.lastError || !dataUrl) {
-        sendResponse({ error: chrome.runtime.lastError ? chrome.runtime.lastError.message : '无法截取画面' });
+        sendResponse({ error: chrome.runtime.lastError ? chrome.runtime.lastError.message : LF.t('无法截取画面') });
         return;
       }
       const rect = msg.rect;
@@ -826,6 +844,9 @@ if (chrome.storage && chrome.storage.onChanged) {
     if (changes['lf.cards']) updateBadge();
     if (changes['lf.sites']) syncSites();
     const st = changes['lf.settings'];
+    if (st && st.oldValue?.uiLang !== st.newValue?.uiLang) {
+      languageReady = useLanguage().catch(() => {}).then(() => { createMenus(); updateBadge(); });
+    }
     if (changes['lf.systemLight'] || (st && st.oldValue?.theme !== st.newValue?.theme)) updateIcon();
   });
 }

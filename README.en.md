@@ -1,15 +1,6 @@
 # Tsumugu 紡ぐ
 
-<table>
-<tr>
-<td><b>日常の中で、言葉を紡ぐ。</b></td>
-<td>
-Weaving words into everyday life.<br>
-在日常里，编织语言。<br>
-在日常裡，編織語言。
-</td>
-</tr>
-</table>
+**日常の中で、言葉を紡ぐ。**　Weaving words into everyday life.
 
 [简体中文](README.md)　|　[繁體中文](README.zh-Hant.md)　|　**English**
 
